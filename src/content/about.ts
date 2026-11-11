@@ -4,10 +4,10 @@ import type { LeadershipProfile } from "@/lib/types";
 // (use { type: "text", ... } for a new profile block) — no layout code needs to change.
 
 export const ABOUT_INTRO =
-  "Stephen Corporate Services Ltd (SCS) is a multidisciplinary corporate services, business support, consulting and advisory company providing integrated solutions to businesses, entrepreneurs, organisations, investors and institutions.";
+  "Stephen Corporate Services - SCS Ltd is a multidisciplinary corporate services, business support, consulting and advisory company providing integrated solutions to businesses, entrepreneurs, organisations, investors and institutions.";
 
 export type AboutSection =
-  | { type: "identity"; paragraphs: string[] }
+  | { type: "identity"; eyebrow: string; title: string; paragraphs: string[] }
   | { type: "leadership"; eyebrow: string; title: string; intro: string; network: { heading: string; paragraphs: string[] } }
   | { type: "vision-mission" }
   | { type: "process" }
@@ -94,7 +94,7 @@ export const INDUSTRIES = [
 ];
 
 export const VISION = { heading: "Our Vision", paragraphs: [
-  "To be a world-class partner empowering professionals and entrepreneurs through company formation, corporate governance, and digital transformation. We strive to build a global community of innovation and sustainable success by providing practical training, corporate services and business advisory institution, empowering businesses and organisations with the expertise, technology, systems and strategic support required to build enduring enterprises.",
+  "To be a world-class partner supporting professionals and entrepreneurs through company formation, corporate governance, and digital transformation. We strive to build a global community of innovation and sustainable success by providing practical training, corporate services and business advisory institution, equipping businesses and organisations with the expertise, technology, systems and strategic support required to build enduring enterprises.",
   "We envision a business environment where entrepreneurs and organisations can access sophisticated corporate support without unnecessary complexity, fragmented service providers or inefficient processes."
 ] };
 export const MISSION = { heading: "Our Mission", paragraphs: [
@@ -105,6 +105,9 @@ export const MISSION = { heading: "Our Mission", paragraphs: [
 export const ABOUT_SECTIONS: AboutSection[] = [
   {
     type: "identity",
+    // The v1 home page heading, kept on About by owner decision (3 November 2026).
+    eyebrow: "Who we are",
+    title: "A Business Support Partner Delivering 21+ Integrated Services Through a One-Stop Centre, Focused on Your Growth",
     paragraphs: [
       "From business formation and corporate structuring to regulatory compliance, tax, human resources, technology and growth advisory, SCS provides an integrated platform for businesses at every stage of their lifecycle.",
       "We exist because most businesses do not fail from a lack of ambition; they fail from a lack of structure. SCS builds that structure: the documents, the filings, the policies, the systems and the compliance posture that let a business function, scale and survive scrutiny.",

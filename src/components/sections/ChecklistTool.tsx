@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import NetlifyForm from "@/components/sections/NetlifyForm";
+import SiteForm from "@/components/sections/SiteForm";
 import { CONSENT_FIELD, type FormField } from "@/lib/formSchema";
 import { track } from "@/lib/track";
 
@@ -35,7 +35,7 @@ export default function ChecklistTool({ types, sectors, regulatorNames, disclaim
       <div className="no-print grid gap-5 md:grid-cols-2">
         <div>
           <label htmlFor="ck-type" className="mb-1.5 block text-sm font-medium text-text">Business type <span aria-hidden="true" className="text-error">*</span></label>
-          <select id="ck-type" value={typeId} onChange={(e) => { setTypeId(e.target.value); track("tool_completed", { tool_name: "compliance_checklist" }); }} className={SELECT}>
+          <select id="ck-type" value={typeId} onChange={(e) => { setTypeId(e.target.value); track("tool_complete", { tool_name: "compliance_checklist" }); }} className={SELECT}>
             <option value="" disabled>Select one</option>
             {types.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
           </select>
@@ -53,7 +53,7 @@ export default function ChecklistTool({ types, sectors, regulatorNames, disclaim
         <>
           <div className="print-area mt-8 rounded-md border border-border bg-bg p-6">
             <h2 className="text-2xl font-semibold text-text">Compliance Starter Checklist</h2>
-            <p className="mt-1 text-sm text-muted">{type.label}{sector ? ` · ${sector.label}` : ""} · Prepared with Stephen Corporate Services (stephencorporateservices-scs.com)</p>
+            <p className="mt-1 text-sm text-muted">{type.label}{sector ? ` · ${sector.label}` : ""} · Prepared with Stephen Corporate Services - SCS Ltd (stephencorporateservices-scs.com)</p>
             <ul className="mt-5 space-y-3">
               {items.map((i) => (
                 <li key={i.text}>
@@ -74,7 +74,7 @@ export default function ChecklistTool({ types, sectors, regulatorNames, disclaim
           <section className="no-print mt-10 rounded-md border border-border border-t-4 border-t-accent bg-surface p-6">
             <h2 className="text-xl font-semibold text-text">Want help working through this list?</h2>
             <p className="mt-2 mb-5 text-sm text-muted">Share your details and SCS will follow up. We contact you only if you tick the consent box.</p>
-            <NetlifyForm formName="enquiry" requestType="compliance-checklist" sourcePage="/compliance-checklist" fields={leadFields} submitLabel="Contact me" successTitle="Thank you." successMessage="Our team will be in touch." extraHidden={{ checklist_type: type.label, checklist_sector: sector?.label ?? "Not specified" }} />
+            <SiteForm form="enquiry" requestType="compliance-checklist" sourcePage="/compliance-checklist" fields={leadFields} submitLabel="Contact me" successTitle="Thank you." successMessage="Our team will be in touch." extraHidden={{ checklist_type: type.label, checklist_sector: sector?.label ?? "Not specified" }} />
           </section>
         </>
       )}

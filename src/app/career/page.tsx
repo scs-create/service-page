@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/ui/PageHero";
-import NetlifyForm from "@/components/sections/NetlifyForm";
+import SiteForm from "@/components/sections/SiteForm";
 import { CONSENT_FIELD, type FormField } from "@/lib/formSchema";
-import { services } from "@/content/services/data";
+import { CLUSTERS } from "@/content/v2/catalogue";
 
 export const metadata: Metadata = {
   title: "Career",
@@ -14,7 +14,7 @@ const fields: FormField[] = [
   { name: "email", label: "Email", type: "email", required: true, autoComplete: "email" },
   { name: "phone", label: "Phone", type: "tel", required: true, autoComplete: "tel" },
   { name: "applying_as", label: "I am applying as", type: "select", required: true, options: ["Staff position", "Partner"] },
-  { name: "area", label: "Area of interest", type: "select", required: true, options: [...services.map((s) => s.title), "Other / Not sure"], showWhen: { field: "applying_as", equals: "Staff position" } },
+  { name: "area", label: "Area of interest", type: "select", required: true, options: [...CLUSTERS.map((c) => c.name), "Other / Not sure"], showWhen: { field: "applying_as", equals: "Staff position" } },
   { name: "cv", label: "CV / resume", type: "file", required: true, hint: "PDF or Word, up to 3 MB.", showWhen: { field: "applying_as", equals: "Staff position" } },
   { name: "cover_letter", label: "Cover letter", type: "file", hint: "PDF or Word, up to 3 MB.", showWhen: { field: "applying_as", equals: "Staff position" } },
   { name: "profile_url", label: "LinkedIn profile or website", type: "url", required: true, placeholder: "https://", showWhen: { field: "applying_as", equals: "Partner" } },
@@ -29,7 +29,7 @@ export default function CareerPage() {
       <PageHero breadcrumbs={[{ label: "Career" }]} eyebrow="Career" title="Work with SCS" intro="Interested in joining SCS or partnering with us? Choose how you would like to work with us, tell us a bit about yourself, and we will follow up directly." />
       <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-8 py-12">
         <div className="max-w-[640px]">
-          <NetlifyForm formName="career-application" sourcePage="/career" fields={fields} submitLabel="Submit Application" successTitle="Application received." successMessage="Thank you for your interest in SCS. We'll be in touch." />
+          <SiteForm form="career" sourcePage="/career" fields={fields} submitLabel="Submit Application" successTitle="Application received." successMessage="Thank you for your interest in SCS. We'll be in touch." />
         </div>
       </div>
     </>
