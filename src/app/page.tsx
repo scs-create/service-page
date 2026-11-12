@@ -115,7 +115,6 @@ export default function Home() {
                 <li key={s!.id} className="border-b border-border">
                   <Link href={s!.path} data-service-id={s!.id} className="group block py-3.5">
                     <span className="block font-medium text-text group-hover:text-primary">{s!.name} →</span>
-                    <span className="mt-1 block text-sm text-muted">{s!.summary}</span>
                   </Link>
                 </li>
               ))}

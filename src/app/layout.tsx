@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE.name,
-    locale: "en_NG",
+    locale: "en_GB",
     title: `${SITE.titleName} | Corporate Services Partner`,
     description: DESCRIPTION,
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `${SITE.name}: ${SITE.tagline}` }],
