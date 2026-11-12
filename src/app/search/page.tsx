@@ -5,7 +5,7 @@ import SiteSearch from "@/components/v2/SiteSearch";
 
 export const metadata: Metadata = {
   title: "Search",
-  description: "Search the services, guides, case studies, tools and pages on this site.",
+  description: "Search the services, guides, Portfolio entries, tools and pages on this site.",
   alternates: { canonical: "/search" },
 };
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function SearchPage() {
   return (
     <>
-      <PageHero breadcrumbs={[{ label: "Search" }]} eyebrow="Search" title="Search this site" intro="Services, guides, case studies, tools and pages." />
+      <PageHero breadcrumbs={[{ label: "Search" }]} eyebrow="Search" title="Search this site" intro="Services, guides, Portfolio entries, tools and pages." />
       <div className="mx-auto max-w-[760px] px-4 py-12 md:px-6 md:py-16 lg:px-8">
         <SiteSearch />
         <noscript>

@@ -8,9 +8,10 @@ import { SITE } from "@/lib/site";
 import { PRIMARY_NAV, PROPOSAL_HREF, SECONDARY_NAV, SERVICE_FINDER_HREF, isActive } from "@/lib/nav";
 import type { NavCluster } from "@/lib/navClusters";
 
-// v2 header, Direction B (docs/v2/design/Header.dc.html, 05-SITE-SPEC.md §2): logo, full name and RC; seven nav
-// items with a 2px gold underline on the active one; "Request a proposal" and "Book a Discovery Call" on the right.
-// Services opens a mega-menu of the 7 clusters (3 services each). Below 1360px a Menu button opens a full-height panel.
+// Header, Direction B (docs/v2/design/Header.dc.html, 05-SITE-SPEC.md §2). v2.1: two rows from 1100px. The brand row
+// has the logo, full name and RC, the secondary links, "Request a proposal" and "Book a Discovery Call"; the nav row has
+// the eleven items (owner settings, 11 November 2026) with a 2px gold underline on the active one. Services opens a
+// mega-menu of the 7 clusters (3 services each). Below 1100px a Menu button opens a full-height panel.
 export default function Header({ clusters }: { clusters: NavCluster[] }) {
   const pathname = usePathname();
   const [megaOpen, setMegaOpen] = useState(false);
@@ -64,23 +65,56 @@ export default function Header({ clusters }: { clusters: NavCluster[] }) {
   }, [menuOpen]);
 
   const navClass = (active: boolean) =>
-    `inline-flex min-h-11 items-center border-b-2 py-2 text-[15px] whitespace-nowrap transition-colors ${
+    `inline-flex min-h-11 items-center border-b-2 py-1.5 text-[15px] whitespace-nowrap transition-colors ${
       active ? "border-accent text-text font-medium" : "border-transparent text-text hover:text-primary"
     }`;
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-bg">
-      <div className="mx-auto flex min-h-[68px] max-w-[1280px] items-center justify-between gap-5 px-4 md:px-6 min-[1360px]:min-h-[84px] lg:px-8">
+      <div className="mx-auto flex min-h-[68px] max-w-[1280px] items-center justify-between gap-5 px-4 md:px-6 min-[1100px]:min-h-[84px] lg:px-8">
         <Link href="/" className="flex min-w-0 items-center gap-3 text-text">
-          <Image src="/images/logo-header.webp" alt="" width={40} height={45} priority className="h-[34px] w-auto min-[1360px]:h-[45px]" />
+          <Image src="/images/logo-header.webp" alt="" width={40} height={45} priority className="h-[34px] w-auto min-[1100px]:h-[45px]" />
           <span className="flex min-w-0 flex-col leading-tight">
-            <span className="text-[13px] font-semibold sm:whitespace-nowrap min-[1360px]:text-[15px]">{SITE.titleName}</span>
+            <span className="text-[13px] font-semibold sm:whitespace-nowrap min-[1100px]:text-[15px]">{SITE.titleName}</span>
             <span className="tabular text-xs text-muted">RC {SITE.rc}</span>
           </span>
           <span className="sr-only">, home page</span>
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-5 min-[1360px]:flex">
+        <div className="hidden items-center gap-4 min-[1100px]:flex">
+          {SECONDARY_NAV.map((l) => (
+            <Link key={l.href} href={l.href} className="whitespace-nowrap text-sm text-muted hover:text-primary">{l.label}</Link>
+          ))}
+          <Link href={PROPOSAL_HREF} className="whitespace-nowrap text-sm font-medium text-primary hover:underline">Request a proposal</Link>
+          <a
+            href={SITE.bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-booking=""
+            data-location="header"
+            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-md bg-primary px-4 text-[15px] font-medium text-white transition-colors hover:bg-secondary"
+          >
+            Book a Discovery Call<span className="sr-only"> (opens Cal.com in a new tab)</span>
+          </a>
+        </div>
+
+        <button
+          ref={menuButtonRef}
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="site-menu"
+          onClick={() => setMenuOpen((v) => !v)}
+          className="inline-flex min-h-11 flex-none items-center gap-2 rounded-md border border-border bg-bg px-3 text-[15px] font-medium text-text min-[1100px]:hidden"
+        >
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+          </svg>
+          {menuOpen ? "Close" : "Menu"}
+        </button>
+      </div>
+
+      <div className="hidden border-t border-border min-[1100px]:block">
+        <nav aria-label="Main" className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-8">
           {PRIMARY_NAV.map((item) =>
             item.href === "/services" ? (
               <div key={item.href} className="relative" ref={megaRef}>
@@ -98,7 +132,7 @@ export default function Header({ clusters }: { clusters: NavCluster[] }) {
                 {megaOpen && (
                   <div
                     id="services-menu"
-                    className="absolute left-1/2 top-full mt-3 grid w-[880px] -translate-x-1/2 grid-cols-4 gap-x-6 gap-y-5 rounded-sm border border-border border-t-4 border-t-accent bg-bg p-6 shadow-[var(--shadow-menu)]"
+                    className="absolute left-0 top-full mt-1 grid w-[880px] grid-cols-4 gap-x-6 gap-y-5 rounded-sm border border-border border-t-4 border-t-accent bg-bg p-6 shadow-[var(--shadow-menu)]"
                   >
                     {clusters.map((c) => (
                       <div key={c.slug}>
@@ -128,34 +162,6 @@ export default function Header({ clusters }: { clusters: NavCluster[] }) {
             )
           )}
         </nav>
-
-        <div className="hidden items-center gap-4 min-[1360px]:flex">
-          <Link href={PROPOSAL_HREF} className="whitespace-nowrap text-sm font-medium text-primary hover:underline">Request a proposal</Link>
-          <a
-            href={SITE.bookingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-booking=""
-            data-location="header"
-            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-md bg-primary px-4 text-[15px] font-medium text-white transition-colors hover:bg-secondary"
-          >
-            Book a Discovery Call<span className="sr-only"> (opens Cal.com in a new tab)</span>
-          </a>
-        </div>
-
-        <button
-          ref={menuButtonRef}
-          type="button"
-          aria-expanded={menuOpen}
-          aria-controls="site-menu"
-          onClick={() => setMenuOpen((v) => !v)}
-          className="inline-flex min-h-11 flex-none items-center gap-2 rounded-md border border-border bg-bg px-3 text-[15px] font-medium text-text min-[1360px]:hidden"
-        >
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-          </svg>
-          {menuOpen ? "Close" : "Menu"}
-        </button>
       </div>
 
       {menuOpen && (
@@ -163,7 +169,7 @@ export default function Header({ clusters }: { clusters: NavCluster[] }) {
           id="site-menu"
           ref={panelRef}
           tabIndex={-1}
-          className="fixed inset-x-0 bottom-0 top-[68px] z-50 overflow-y-auto border-t border-border bg-bg px-4 pb-28 pt-4 outline-none md:px-6 min-[1360px]:hidden"
+          className="fixed inset-x-0 bottom-0 top-[68px] z-50 overflow-y-auto border-t border-border bg-bg px-4 pb-28 pt-4 outline-none md:px-6 min-[1100px]:hidden"
         >
           <nav aria-label="Main">
             <ul className="divide-y divide-border">

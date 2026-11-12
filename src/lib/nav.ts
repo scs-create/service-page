@@ -6,20 +6,21 @@ export type NavLink = { href: string; label: string };
 export const PRIMARY_NAV: NavLink[] = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
+  { href: "/about", label: "About" },
+  { href: "/portfolio", label: "Portfolio" },
+  { href: "/tools", label: "Tools" },
   { href: "/clients", label: "Clients" },
   { href: "/process", label: "Process" },
   { href: "/partnership", label: "Partnership" },
   { href: "/corporate-college/corporate-school", label: "Insights" },
-  { href: "/about", label: "About" },
+  { href: "/corporate-college", label: "Corporate College" },
+  { href: "/contact", label: "Contact Us" },
 ];
 
-// Strategy §6: these sit in the footer and the mobile menu, not the top bar.
+// v2.1 (owner settings, 11 November 2026): eleven items on the bar; these sit beside the brand row and in the menu.
 export const SECONDARY_NAV: NavLink[] = [
-  { href: "/contact", label: "Contact" },
-  { href: "/tools", label: "Tools" },
-  { href: "/portfolio", label: "Case studies" },
-  { href: "/corporate-college", label: "Corporate College" },
   { href: "/career", label: "Join us" },
+  { href: "/verification", label: "Verification" },
   { href: "/search", label: "Search" },
 ];
 
@@ -29,12 +30,12 @@ export const SERVICE_FINDER_HREF = "/find-my-service";
 export const COMPANY_LINKS: NavLink[] = [
   { href: "/about", label: "About" },
   { href: "/about/standards", label: "Our standards" },
-  { href: "/portfolio", label: "Case studies" },
+  { href: "/portfolio", label: "Portfolio" },
   { href: "/verification", label: "Verification" },
   { href: "/tools", label: "Tools" },
   { href: "/corporate-college", label: "Corporate College" },
   { href: "/career", label: "Join us" },
-  { href: "/contact", label: "Contact" },
+  { href: "/contact", label: "Contact Us" },
 ];
 
 export const POLICY_LINKS: NavLink[] = [
@@ -48,5 +49,7 @@ export const POLICY_LINKS: NavLink[] = [
 // "/" is active only on the home page; any other item is active on its own page and the pages below it.
 export function isActive(pathname: string, href: string): boolean {
   if (href === "/") return pathname === "/";
+  // Insights lives under Corporate College: on an Insights page only Insights is marked.
+  if (href === "/corporate-college" && pathname.startsWith("/corporate-college/corporate-school")) return false;
   return pathname === href || pathname.startsWith(href + "/");
 }

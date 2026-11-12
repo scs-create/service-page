@@ -42,7 +42,7 @@ export default function CaseStudyCard({
         {header}
         <p className="mt-3 text-sm text-muted flex-1">{entry.impact}</p>
         <Link href={`/portfolio/${entry.slug}`} className="mt-4 text-sm font-medium text-primary hover:underline">
-          Read the case study<span className="sr-only"> for {entry.client}</span> →
+          View in the Portfolio<span className="sr-only"> for {entry.client}</span> →
         </Link>
       </article>
     );

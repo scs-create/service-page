@@ -21,6 +21,9 @@ const BASELINE_FILE = new URL("./banned-baseline.json", import.meta.url);
 export const BANNED = [
   "unlock", "empower", "seamless", "leverage", "cutting-edge", "robust", "holistic",
   "in today's fast-paced world", "journey", "elevate",
+  // v2.1 house standards (SCS Knowledge Register, 5 November 2026): the offer is the Partnership; the academy is
+  // Stephen Corporate Academy (SCA).
+  "retainership", "retainer", "scs academy",
 ];
 // The only allowed uses: the tagline (02-DECISIONS.md §2.11) and a real client's registered name.
 const BANNED_ALLOW = ["Elevate Your Company, Go Global.", "Light Bearers Education & Empowerment Foundation"];

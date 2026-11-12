@@ -5,7 +5,7 @@ import { START_HERE } from "@/content/v2/pages";
 
 export const metadata: Metadata = {
   title: "Clients",
-  description: "Who SCS works with: founders and SMEs, growing companies, NGOs and institutions, companies entering Nigeria from abroad, and international firms needing an operations partner.",
+  description: "Who SCS works with: founders and SMEs, growing companies, NGOs and institutions, companies setting up from abroad, international firms and corporations, and investors.",
   alternates: { canonical: "/clients" },
 };
 
@@ -17,7 +17,7 @@ export default function ClientsPage() {
         breadcrumbs={[{ label: "Clients" }]}
         eyebrow="Clients"
         title="Who we work with."
-        intro="Organisations in Nigeria and abroad, at every stage from first registration to long-term partnership. Choose the description that fits you best."
+        intro="Organisations anywhere in the world, at every stage from first registration to long-term partnership. Choose the description that fits you best."
       />
       <div className="mx-auto max-w-[1280px] px-4 py-12 md:px-6 md:py-20 lg:px-8">
         <ul className="grid gap-5 md:grid-cols-2">

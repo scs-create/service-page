@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function PortfolioPage() {
   return (
     <>
-      <PageHero breadcrumbs={[{ label: "Case studies" }]}
+      <PageHero breadcrumbs={[{ label: "Portfolio" }]}
         eyebrow="Selected work delivered"
         title={`${portfolio.length} engagements you can check`}
         intro="A selection of engagements completed by SCS, one business, one problem, one intervention at a time. Confidential commercial details are withheld in line with client confidentiality; the structure, services and nature of the work are presented as delivered."

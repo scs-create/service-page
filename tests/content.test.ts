@@ -96,7 +96,7 @@ test("site search ranks title matches first and requires every word", () => {
   const idx = buildSearchIndex();
   assert.ok(idx.length > 60);
   assert.equal(searchEntries(idx, "tax")[0].kind !== undefined, true);
-  assert.ok(searchEntries(idx, "premier pharmaceuticals").some((e) => e.kind === "Case study"));
+  assert.ok(searchEntries(idx, "premier pharmaceuticals").some((e) => e.kind === "Portfolio"));
   assert.equal(searchEntries(idx, "zzzzqqq").length, 0);
 });
 

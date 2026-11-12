@@ -12,18 +12,21 @@ const read = (p: string) => fs.readFileSync(p, "utf8");
 const code = (p: string) => read(p).replace(/\/\/.*$/gm, "").replace(/\{\/\*[\s\S]*?\*\/\}/g, ""); // without comments
 
 test("home: the approved Direction B hero, tower on every screen, figures without dates", () => {
-  assert.equal(HOME_HERO.title, "One accountable partner for setting up, running and growing your organisation, in Nigeria and across borders.");
+  assert.equal(HOME_HERO.title, "One accountable partner for setting up, running and growing your organisation.");
   const home = read("src/app/page.tsx");
   assert.match(home, /<TowerMark height=\{116\} rule/);
   assert.match(home, /<HeroSkyline/);
   assert.match(home, /Registration record/);
   for (const f of FIGURES) assert.doesNotMatch(f.label, /as at|20\d\d/i);
-  assert.equal(START_HERE.length, 8); // 7 audiences plus the Service Finder
+  assert.equal(START_HERE.length, 10); // 9 audiences plus the Service Finder
+  // v2.1 (owner settings): nothing on the home page ties SCS to one country.
+  assert.doesNotMatch(home + JSON.stringify([HOME_HERO, START_HERE]), /Nigeria/);
+  for (const t of ["who-title", "tools-title", "why-title", "Enterprise Scale System"]) assert.ok(home.includes(t), t);
 });
 
 test("home on mobile: condensed, nothing removed (carousels, <details>, 2x2 figures)", () => {
   const home = read("src/app/page.tsx");
-  assert.equal((home.match(/className="snap-row/g) ?? []).length, 3); // steps, case studies, guides
+  assert.equal((home.match(/className="snap-row/g) ?? []).length, 4); // steps, tools, Portfolio, guides
   assert.equal((home.match(/<details className/g) ?? []).length, 2); // registration record, what partners receive
   assert.match(home, /grid-cols-2[^"]*md:grid-cols-4/);
   assert.match(home, /tabIndex=\{0\}/);
@@ -34,11 +37,11 @@ test("process: the six steps from Drive '02 How Work Runs'", () => {
 });
 
 test("clients: four audience pages with the spec's primary button, real services and a real case study", () => {
-  const expected: Record<string, string> = { "founders-and-smes": "book", "growing-companies": "partnership", "ngos-and-institutions": "book", "doing-business-in-nigeria": "proposal" };
+  const expected: Record<string, string> = { "founders-and-smes": "book", "growing-companies": "partnership", "ngos-and-institutions": "book", "doing-business-in-nigeria": "proposal", "multinational-corporations": "proposal", investors: "book" };
   assert.deepEqual(Object.fromEntries(AUDIENCES.map((a) => [a.slug, a.action])), expected);
   for (const a of AUDIENCES) {
     for (const id of a.services) assert.ok(getServiceById(id), `${a.slug}: ${id}`);
-    assert.ok(getPortfolioBySlug(a.caseStudy), `${a.slug}: ${a.caseStudy}`);
+    if (a.caseStudy) assert.ok(getPortfolioBySlug(a.caseStudy), `${a.slug}: ${a.caseStudy}`);
   }
   assert.ok(START_HERE.some((s) => s.href === "/partnership/remote-operations"));
   assert.equal(PARTNERSHIP_CTA, "/contact?topic=partnership");

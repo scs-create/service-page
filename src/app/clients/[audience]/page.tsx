@@ -41,7 +41,7 @@ export default async function AudiencePage({ params }: { params: Promise<Params>
   const a = audience((await params).audience);
   if (!a) notFound();
   const services = a.services.map(getServiceById).filter((s) => !!s);
-  const caseStudy = getPortfolioBySlug(a.caseStudy);
+  const caseStudy = a.caseStudy ? getPortfolioBySlug(a.caseStudy) : undefined;
 
   return (
     <div data-audience={a.slug}>

@@ -22,7 +22,7 @@ export default function PortfolioGrid({ entries }: { entries: PortfolioEntry[] }
 
   return (
     <div>
-      <div role="group" aria-label="Filter case studies by industry" className="flex flex-wrap gap-2 mb-6">
+      <div role="group" aria-label="Filter the Portfolio by industry" className="flex flex-wrap gap-2 mb-6">
         <button type="button" aria-pressed={active === "all"} onClick={() => setActive("all")} className={btn(active === "all")}>
           All ({entries.length})
         </button>
@@ -40,7 +40,7 @@ export default function PortfolioGrid({ entries }: { entries: PortfolioEntry[] }
       </div>
 
       <p aria-live="polite" className="text-sm text-muted mb-6">
-        Showing {visible.length} of {entries.length} case studies
+        Showing {visible.length} of {entries.length} Portfolio entries
       </p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">

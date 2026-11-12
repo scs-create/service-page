@@ -20,7 +20,7 @@ export const dynamicParams = false;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = getPortfolioBySlug((await params).slug);
-  return p ? { title: `${p.client}: case study`, description: `${p.headline} ${p.impact}`.slice(0, 160), alternates: { canonical: `/portfolio/${p.slug}` } } : {};
+  return p ? { title: `${p.client}: Portfolio`, description: `${p.headline} ${p.impact}`.slice(0, 160), alternates: { canonical: `/portfolio/${p.slug}` } } : {};
 }
 
 const H2 = "mb-4 text-[24px] font-semibold leading-tight text-text md:text-[28px]";
@@ -40,7 +40,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   return (
     <>
       <PageHero
-        breadcrumbs={[{ label: "Case studies", href: "/portfolio" }, { label: entry.client }]}
+        breadcrumbs={[{ label: "Portfolio", href: "/portfolio" }, { label: entry.client }]}
         eyebrow={entry.sector}
         title={entry.client}
         intro={entry.headline}

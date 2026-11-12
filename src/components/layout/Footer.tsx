@@ -1,19 +1,12 @@
 import Link from "next/link";
 import CookieSettingsButton from "@/components/ui/CookieSettingsButton";
+import SocialLinks from "@/components/ui/SocialLinks";
 import { SITE } from "@/lib/site";
 import { COMPANY_LINKS, POLICY_LINKS } from "@/lib/nav";
 import { CLUSTERS } from "@/lib/navClusters";
 
-const SOCIAL = [
-  { label: "LinkedIn", href: SITE.linkedin },
-  { label: "Instagram", href: SITE.instagram },
-  { label: "Facebook", href: SITE.facebook },
-  { label: "Threads", href: SITE.threads },
-  { label: "X", href: SITE.x },
-];
-
 // v2 footer, Direction B (docs/v2/design/Footer.dc.html, 05-SITE-SPEC.md §2): a navy band with a 4px gold top edge.
-// The service list is printed once (the 7 clusters); social links are text labels, never raw URLs.
+// The service list is printed once (the 7 clusters); social links are brand icons with full accessible names (v2.1).
 export default function Footer() {
   const year = new Date().getFullYear();
   const link = "text-white hover:text-accent hover:underline";
@@ -67,15 +60,7 @@ export default function Footer() {
           </nav>
           <nav aria-label="Social media" className="mt-6">
             <p className={head}>Follow SCS</p>
-            <ul className="flex flex-wrap gap-x-4 gap-y-1">
-              {SOCIAL.map((s) => (
-                <li key={s.label}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" className={link}>
-                    {s.label}<span aria-hidden="true"> ↗</span><span className="sr-only"> (opens in new tab)</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <SocialLinks tone="dark" />
           </nav>
         </div>
       </div>

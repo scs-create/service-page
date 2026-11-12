@@ -331,7 +331,6 @@ collections:
         file: "src/content/partnership.json"
         fields:
           - { label: "Title", name: "title", widget: "string" }
-          - { label: "Formerly called", name: "formerlyCalled", widget: "string" }
           - { label: "Intro", name: "intro", widget: "text" }
           - { label: "Check-Up name", name: "checkupName", widget: "string" }
           - { label: "Check-Up description", name: "checkupDescription", widget: "text" }

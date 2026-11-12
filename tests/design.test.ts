@@ -8,7 +8,7 @@ import { CLUSTERS } from "../src/lib/navClusters";
 const read = (p: string) => fs.readFileSync(p, "utf-8");
 
 test("nav: the seven items in the agreed order", () => {
-  assert.deepEqual(PRIMARY_NAV.map((n) => n.label), ["Home", "Services", "Clients", "Process", "Partnership", "Insights", "About"]);
+  assert.deepEqual(PRIMARY_NAV.map((n) => n.label), ["Home", "Services", "About", "Portfolio", "Tools", "Clients", "Process", "Partnership", "Insights", "Corporate College", "Contact Us"]);
   const header = read("src/components/layout/Header.tsx");
   assert.match(header, /Request a proposal/);
   assert.match(header, /Book a Discovery Call/);
@@ -70,7 +70,7 @@ test("footer: the response promise word for word, and office hours as text (no o
 });
 
 test("nav: Contact, Tools, Work, Corporate College and Join us sit in the mobile menu; Search in the footer (strategy §6)", () => {
-  assert.deepEqual(SECONDARY_NAV.map((n) => n.label), ["Contact", "Tools", "Case studies", "Corporate College", "Join us", "Search"]);
+  assert.deepEqual(SECONDARY_NAV.map((n) => n.label), ["Join us", "Verification", "Search"]);
   assert.match(read("src/components/layout/Header.tsx"), /SECONDARY_NAV\.map/);
   assert.ok(POLICY_LINKS.some((l) => l.href === "/search"));
 });

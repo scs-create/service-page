@@ -4,6 +4,7 @@ import PageHero from "@/components/ui/PageHero";
 import WhatHappensNext from "@/components/v2/WhatHappensNext";
 import { SIX_STEPS, WE_DO, WE_DO_NOT } from "@/content/v2/pages";
 import { SITE } from "@/lib/site";
+import { APPROACH_STAGES } from "@/content/process";
 
 export const metadata: Metadata = {
   title: "Our process",
@@ -11,7 +12,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/process" },
 };
 
-// Process (05-SITE-SPEC.md §1): the six steps from Drive "02 How Work Runs", plus "What we do and do not do".
+// Process (05-SITE-SPEC.md §1): the six steps from Drive "02 How Work Runs", merged with the SCS Enterprise Scale
+// System (owner direction, 10 November 2026), plus "What we do and do not do".
 export default function ProcessPage() {
   return (
     <>
@@ -32,6 +34,28 @@ export default function ProcessPage() {
                 <span className="tabular text-sm font-semibold text-accent">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-2 text-xl font-semibold text-white">{s.title}</h3>
                 <p className="mt-2 text-white/85">{s.text}</p>
+                {s.stage && <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-accent">Stage: {s.stage}</p>}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section aria-labelledby="scale-title" className="bg-surface">
+        <div className="mx-auto max-w-[1280px] px-4 py-12 md:px-6 md:py-20 lg:px-8">
+          <p className="type-eyebrow mb-3 text-primary">Where the work takes you</p>
+          <h2 id="scale-title" className="type-h2 text-text">The SCS Enterprise Scale System™</h2>
+          <span aria-hidden="true" className="mb-6 mt-4 block h-1 w-14 rounded-sm bg-accent" />
+          <p className="max-w-[70ch] text-muted">
+            The six steps are how each piece of work runs. The Enterprise Scale System is the path your organisation follows over time. Step two finds the
+            stage you are at, and each project we deliver moves you along it.
+          </p>
+          <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+            {APPROACH_STAGES.map((s, i) => (
+              <li key={s.label} className="border-t-2 border-primary pt-4">
+                <span className="tabular text-sm font-semibold text-primary">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-1.5 text-lg font-semibold text-text">{s.label}</h3>
+                <p className="mt-2 text-sm text-muted">{s.description}</p>
               </li>
             ))}
           </ol>

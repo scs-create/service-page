@@ -4,7 +4,7 @@ const MODES = [
   { label: "Assessment", text: "We start by understanding the business, its stage, its sector obligations and its real risk exposure." },
   { label: "Implementation", text: "We produce the documents and install the systems that make them useful: contracts, policies, registers, workflows and dashboards." },
   { label: "Ongoing advisory", text: "We operate the agreed system, follow up deadlines, monitor performance and report to management." },
-  { label: "Training", text: "Practical training for staff and managers through the SCS Academy." },
+  { label: "Training", text: "Practical training for staff and managers through Corporate College and Stephen Corporate Academy (SCA)." },
 ];
 
 export default function DeliveryModes({ tone = "light" }: { tone?: "light" | "dark" }) {

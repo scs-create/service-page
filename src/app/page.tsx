@@ -5,7 +5,11 @@ import { getPortfolioBySlug, portfolio } from "@/content/portfolio/data";
 import { getAllPosts } from "@/lib/posts";
 import { registrationLabel } from "@/lib/types";
 import { SITE } from "@/lib/site";
-import { FIGURES, HOME_HERO, PARTNER_RECEIVES, SIX_STEPS, START_HERE } from "@/content/v2/pages";
+import { FIGURES, HOME_HERO, PARTNER_RECEIVES, SIX_STEPS, START_HERE, UP_FRONT, WHY_SCS } from "@/content/v2/pages";
+import { SERVICES, getServiceById } from "@/content/v2/catalogue";
+import { CLUSTERS } from "@/lib/navClusters";
+import { TOOLS } from "@/content/toolsList";
+import { APPROACH_STAGES } from "@/content/process";
 
 // H: Home, Direction B (docs/v2/05-SITE-SPEC.md §3, design/Main.dc.html). Sections in order: hero with the tower and
 // the registration record, figures, Start here, process, partnership, selected work, Corporate School, closing.
@@ -88,6 +92,42 @@ export default function Home() {
         </div>
       </section>
 
+      {/* WHO WE ARE (v1 home, restored in short form): the service count, with tax and data protection up front */}
+      <section aria-labelledby="who-title" className="border-b border-border bg-surface">
+        <div className={`${WRAP} grid gap-8 py-11 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-14 md:py-20`}>
+          <div>
+            <p className="type-eyebrow mb-3 text-primary">Who we are</p>
+            <h2 id="who-title" className="type-h2 text-text">A business support partner with {SERVICES.length} services in {CLUSTERS.length} areas, under one roof.</h2>
+            <Rule className="my-5" />
+            <p className="max-w-[60ch] text-muted">
+              We help organisations set up properly, stay compliant and grow, through one accountable coordinator instead of many separate providers.
+            </p>
+            <p className="mt-5 text-text">
+              Call or WhatsApp <a href={`tel:${SITE.phoneHref}`} className="font-medium text-primary hover:underline">{SITE.phone}</a>, or email{" "}
+              <a href={`mailto:${SITE.email}`} className="break-all font-medium text-primary hover:underline">{SITE.email}</a>. {SITE.responsePromise}
+            </p>
+          </div>
+          <div>
+            <h3 className="text-lg font-semibold text-text">Often asked for first</h3>
+            <ul className="mt-3 border-t border-border">
+              {UP_FRONT.map(getServiceById).filter((s) => !!s).map((s) => (
+                <li key={s!.id} className="border-b border-border">
+                  <Link href={s!.path} data-service-id={s!.id} className="group block py-3.5">
+                    <span className="block font-medium text-text group-hover:text-primary">{s!.name} →</span>
+                    <span className="mt-1 block text-sm text-muted">{s!.summary}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              {CLUSTERS.map((c) => (
+                <li key={c.slug}><Link href={c.path} className="font-medium text-primary hover:underline">{c.name}</Link></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
       {/* START HERE: descriptions hidden on mobile */}
       <section aria-labelledby="start-title">
         <div className={`${WRAP} py-11 md:py-24`}>
@@ -115,12 +155,17 @@ export default function Home() {
           <p className="type-lead mt-4 max-w-[60ch] text-white/85">
             Nothing starts until the scope is agreed in writing, and nothing reaches you before our management team has reviewed it.
           </p>
+          <p className="mt-6 text-sm text-white/85">
+            <span className="font-semibold text-accent">The SCS Enterprise Scale System™</span> is the path the work follows:{" "}
+            {APPROACH_STAGES.map((s) => s.label).join(" → ")}.
+          </p>
           <ol tabIndex={0} aria-label="The six steps (scroll sideways on small screens)" className="snap-row mt-8 md:grid-cols-6 md:gap-6">
             {SIX_STEPS.map((s, i) => (
               <li key={s.title} className="border-t-2 border-accent pt-4">
                 <span className="tabular text-sm font-semibold text-accent">{String(i + 1).padStart(2, "0")}</span>
                 <span className="mt-2 block font-semibold text-white">{s.title}</span>
                 <span className="mt-1 block text-sm text-white/85">{s.text}</span>
+                {s.stage && <span className="mt-2 block text-xs font-semibold uppercase tracking-wider text-accent">{s.stage}</span>}
               </li>
             ))}
           </ol>
@@ -134,7 +179,7 @@ export default function Home() {
         <div className={`${WRAP} grid gap-8 py-11 md:grid-cols-2 md:gap-14 md:py-24`}>
           <div>
             <p className="type-eyebrow mb-3 text-primary">SCS Partnership</p>
-            <h2 id="partner-title" className="type-h2 text-text">A retainership plan agreed with each partner.</h2>
+            <h2 id="partner-title" className="type-h2 text-text">A support plan agreed with each partner.</h2>
             <Rule className="my-5" />
             <p className="text-muted">
               For organisations with recurring corporate, filing, documentation and operational needs. We first check that we are right for each other, then
@@ -159,13 +204,50 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ANALYSE YOUR BUSINESS: the free tools (v1 home, restored) */}
+      <section aria-labelledby="tools-title" className="border-t border-border">
+        <div className={`${WRAP} py-11 md:py-24`}>
+          <p className="type-eyebrow mb-3 text-primary">Analyse your business</p>
+          <h2 id="tools-title" className="type-h2 text-text">Free tools to see where you stand.</h2>
+          <Rule className="mb-8 mt-4" />
+          <ul tabIndex={0} aria-label="Free tools (scroll sideways on small screens)" className="snap-row md:grid-cols-3 md:gap-6">
+            {TOOLS.slice(0, 3).map((t) => (
+              <li key={t.href}>
+                <Link href={t.href} className="block h-full rounded-sm border border-border border-t-4 border-t-accent bg-bg p-6 hover:border-primary">
+                  <span className="block font-semibold text-text">{t.title} →</span>
+                  <span className="mt-2 block text-sm text-muted">{t.text}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href="/tools" className="mt-8 inline-block font-medium text-primary hover:underline">All tools →</Link>
+        </div>
+      </section>
+
+      {/* WHY SCS (v1 home, restored) */}
+      <section aria-labelledby="why-title" className="bg-surface">
+        <div className={`${WRAP} py-11 md:py-24`}>
+          <p className="type-eyebrow mb-3 text-primary">Why SCS</p>
+          <h2 id="why-title" className="type-h2 text-text">Seven things you can expect from us.</h2>
+          <Rule className="mb-6 mt-4 md:mb-9" />
+          <ul className="grid border-t border-border sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
+            {WHY_SCS.map((w) => (
+              <li key={w.label} className="border-b border-border py-4">
+                <span className="block font-semibold text-text">{w.label}</span>
+                <span className="mt-1 block text-sm text-muted">{w.text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* SELECTED WORK: a carousel on mobile */}
       <section aria-labelledby="work-title">
         <div className={`${WRAP} py-11 md:py-24`}>
           <p className="type-eyebrow mb-3 text-primary">Selected work</p>
           <h2 id="work-title" className="type-h2 text-text">Engagements you can check on the public register.</h2>
           <Rule className="mb-8 mt-4" />
-          <div tabIndex={0} role="region" aria-label="Selected case studies (scroll sideways on small screens)" className="snap-row md:grid-cols-3 md:gap-6">
+          <div tabIndex={0} role="region" aria-label="Selected Portfolio entries (scroll sideways on small screens)" className="snap-row md:grid-cols-3 md:gap-6">
             {work.map((p) => (
               <article key={p!.slug} className="flex flex-col rounded-sm border border-border border-t-4 border-t-accent bg-bg p-6">
                 <p className="text-xs font-medium uppercase tracking-wider text-muted">{p!.sector}</p>
@@ -174,11 +256,11 @@ export default function Home() {
                 <ul className="mt-4 flex-1 list-disc space-y-1.5 pl-5 text-sm text-text">
                   {p!.delivered.slice(0, 2).map((d) => <li key={d}>{d}</li>)}
                 </ul>
-                <Link href={`/portfolio/${p!.slug}`} className="mt-5 text-sm font-medium text-primary hover:underline">Read the case study →</Link>
+                <Link href={`/portfolio/${p!.slug}`} className="mt-5 text-sm font-medium text-primary hover:underline">View in the Portfolio →</Link>
               </article>
             ))}
           </div>
-          <Link href="/portfolio" className="mt-8 inline-block font-medium text-primary hover:underline">All {portfolio.length} case studies →</Link>
+          <Link href="/portfolio" className="mt-8 inline-block font-medium text-primary hover:underline">The full Portfolio ({portfolio.length}) →</Link>
         </div>
       </section>
 

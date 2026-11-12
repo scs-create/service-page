@@ -124,6 +124,7 @@ export const ABOUT_SECTIONS: AboutSection[] = [
       paragraphs: [
         "Company secretarial practitioners, tax consultants, data protection advisors, chartered professionals and sector specialists are engaged as each engagement requires. This lets SCS scale specialist capability to match each client's sector and complexity, without the overhead or the delay of a traditional large-firm structure.",
         "Where specialist legal or regulated professional services are required, SCS partners with the relevant professionals and coordinates the work. SCS does not present itself as a law firm.",
+        "Where a matter needs legal advice or representation, it is handled by SCS Attorneys & Solicitors, a separate law firm led by our Founder. SCS Ltd itself does not give legal advice.",
       ],
     },
   },

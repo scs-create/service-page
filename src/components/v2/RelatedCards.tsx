@@ -21,7 +21,7 @@ export default function RelatedCards({ guides, caseStudies, title = "Related" }:
         ))}
         {caseStudies.map((c) => (
           <Link key={c.slug} href={`/portfolio/${c.slug}`} className={card}>
-            <span className="block text-xs text-muted">Case study{registrationLabel(c) ? ` · ${registrationLabel(c)}` : ""}</span>
+            <span className="block text-xs text-muted">Portfolio{registrationLabel(c) ? ` · ${registrationLabel(c)}` : ""}</span>
             <span className="mt-1.5 block font-semibold">{c.client} →</span>
           </Link>
         ))}

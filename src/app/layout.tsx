@@ -76,7 +76,7 @@ const organisationSchema = {
     addressRegion: SITE.address.region,
     addressCountry: "NG",
   },
-  areaServed: ["Nigeria", "Worldwide"],
+  areaServed: "Worldwide",
   identifier: { "@type": "PropertyValue", propertyID: "RC (Corporate Affairs Commission, Nigeria)", value: SITE.rc },
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
