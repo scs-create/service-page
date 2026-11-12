@@ -44,14 +44,27 @@ const Turnstile = forwardRef<TurnstileHandle, { onError?: () => void }>(function
   useEffect(() => {
     let cancelled = false;
     if (!TURNSTILE_SITE_KEY) return;
-    loadScript()
-      .then(() => {
-        if (cancelled || !box.current || !window.turnstile) return;
-        widget.current = window.turnstile.render(box.current, { sitekey: TURNSTILE_SITE_KEY, theme: "light", size: "flexible", "error-callback": onError });
-      })
-      .catch(() => onError?.());
+    // v2.1 (QA): the check loads when the visitor first touches the form, or a few seconds after the page has
+    // settled, whichever comes first. Loading it with the page cost the form pages about a second of LCP.
+    const form = box.current?.closest("form");
+    let started = false;
+    const start = () => {
+      if (started || cancelled) return;
+      started = true;
+      loadScript()
+        .then(() => {
+          if (cancelled || !box.current || !window.turnstile) return;
+          widget.current = window.turnstile.render(box.current, { sitekey: TURNSTILE_SITE_KEY, theme: "light", size: "flexible", "error-callback": onError });
+        })
+        .catch(() => onError?.());
+    };
+    const events = ["focusin", "pointerdown", "touchstart"] as const;
+    for (const e of events) form?.addEventListener(e, start, { once: true, passive: true });
+    const timer = window.setTimeout(start, 4000);
     return () => {
       cancelled = true;
+      window.clearTimeout(timer);
+      for (const e of events) form?.removeEventListener(e, start);
       if (widget.current) window.turnstile?.remove(widget.current);
     };
   }, [onError]);

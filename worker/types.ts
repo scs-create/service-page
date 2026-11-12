@@ -25,6 +25,8 @@ export interface Env {
   RESEND_API_KEY?: string;
   GITHUB_CLIENT_ID?: string; // CMS sign-in (GitHub OAuth App, owner checklist step 12)
   GITHUB_CLIENT_SECRET?: string;
+  SHEET_WEBHOOK_URL?: string; // Google Apps Script web app that appends leads to the team's sheet (worker/sheet.ts)
+  SHEET_WEBHOOK_SECRET?: string; // signs each row sent to it
   FILE_LINK_SECRET?: string; // signs the 15-minute file links in /admin/submissions
   // Cloudflare Access (owner checklist steps 10–11); not secret, but kept out of the repository with the rest.
   ACCESS_TEAM_DOMAIN?: string;

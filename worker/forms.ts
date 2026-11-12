@@ -2,6 +2,7 @@
 //   size limit → honeypot (silent success) → Turnstile → rate limit → zod → files (extension + magic bytes)
 //   → D1 insert with a ref → R2 (private) → internal email + visitor confirmation (Resend) → { ok, ref, nextStep }.
 // Errors return a plain message; the browser keeps what the visitor typed. Personal data is never logged.
+import { sendToSheet } from "./sheet";
 import { FORMS, HONEYPOT_FIELD, MAX_BODY_BYTES, MAX_FILE_BYTES, NOTIFY, TURNSTILE_FIELD, isFormName, type FormName } from "../src/lib/formFields";
 import { detectFile, makeRef, uploadKey, validateFields } from "../src/lib/formValidation";
 import { confirmationMail, internalMail, sendMail } from "./email";
@@ -124,8 +125,9 @@ export async function handleForm(request: Request, env: Env, formParam: string, 
   const sent = await Promise.all([
     notify ? sendMail(env, internalMail(env, form, ref, record, uploads.map((u) => u.key), notify), fetcher) : Promise.resolve(false),
     sendMail(env, confirmationMail(env, form, ref, fields), fetcher),
+    sendToSheet(env, form, ref, fields, now, fetcher),
   ]);
-  console.log(JSON.stringify({ event: "form_stored", form, files: uploads.length, internal_email: sent[0], confirmation_email: sent[1] })); // counts only
+  console.log(JSON.stringify({ event: "form_stored", form, files: uploads.length, internal_email: sent[0], confirmation_email: sent[1], sheet: sent[2] })); // counts only
 
   // 10.
   return { status: 200, body: { ok: true, ref, nextStep: nextStep(form, fields.request_type) } };

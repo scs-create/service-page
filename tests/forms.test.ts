@@ -171,3 +171,28 @@ test("schema and config: the migration matches the spec, bindings and the cron a
   for (const b of ['"binding": "DB"', '"binding": "UPLOADS"', '"name": "RATE_LIMITER"', '"0 1 * * *"']) assert.ok(cfg.includes(b), b);
   assert.doesNotMatch(cfg, /re_[A-Za-z0-9]{10,}|0x4AAA|TURNSTILE_SECRET"\s*:/);
 });
+
+// ---------- v2.1: leads to the team's Google Sheet ----------
+test("sheet: only enquiry and proposal leads go, signed, without free text; a failure never throws", async () => {
+  const { sendToSheet, sheetRow, sign, SHEET_COLUMNS } = await import("../worker/sheet");
+  const now = new Date("2026-11-12T09:00:00Z");
+  const fields = { name: "Ada", email: "ada@example.com", message: "private text", topic: "Partnership", request_type: "growth-portfolio", utm_source: "linkedin" };
+  const row = sheetRow("enquiry", "SCS-2611-AB12", fields, now);
+  assert.deepEqual(Object.keys(row), [...SHEET_COLUMNS]);
+  assert.equal(row.interest, "Partnership");
+  assert.ok(!JSON.stringify(row).includes("private text"));
+
+  const env = { SHEET_WEBHOOK_URL: "https://script.google.com/macros/s/AKfy-abc_123/exec", SHEET_WEBHOOK_SECRET: "s3" } as Env;
+  let sent: { url: string; body: { ts: string; sig: string; row: Record<string, string> } } | undefined;
+  const fetcher = (async (url: string, init: RequestInit) => ((sent = { url, body: JSON.parse(String(init.body)) }), new Response("ok"))) as unknown as typeof fetch;
+  assert.equal(await sendToSheet(env, "enquiry", "SCS-2611-AB12", fields, now, fetcher), true);
+  assert.equal(sent!.body.sig, await sign("s3", `${sent!.body.ts}.${JSON.stringify(sent!.body.row)}`));
+
+  sent = undefined;
+  assert.equal(await sendToSheet(env, "career", "SCS-2611-AB12", fields, now, fetcher), false); // applications stay out of the sheet
+  assert.equal(await sendToSheet({ ...env, SHEET_WEBHOOK_URL: "https://evil.example/exec" } as Env, "enquiry", "r", fields, now, fetcher), false);
+  assert.equal(await sendToSheet({} as Env, "enquiry", "r", fields, now, fetcher), false);
+  assert.equal(sent, undefined);
+  const failing = (async () => { throw new Error("network"); }) as unknown as typeof fetch;
+  assert.equal(await sendToSheet(env, "enquiry", "r", fields, now, failing), false);
+});

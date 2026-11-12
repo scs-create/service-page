@@ -10,6 +10,7 @@ import { SERVICES, getServiceById } from "@/content/v2/catalogue";
 import { CLUSTERS } from "@/lib/navClusters";
 import { TOOLS } from "@/content/toolsList";
 import { APPROACH_STAGES } from "@/content/process";
+import GrowthPortfolioRequest from "@/components/sections/GrowthPortfolioRequest";
 
 // H: Home, Direction B (docs/v2/05-SITE-SPEC.md §3, design/Main.dc.html). Sections in order: hero with the tower and
 // the registration record, figures, Start here, process, partnership, selected work, Corporate School, closing.
@@ -281,6 +282,8 @@ export default function Home() {
           <Link href="/corporate-college/corporate-school" className="mt-8 inline-block font-medium text-primary hover:underline">All guides →</Link>
         </div>
       </section>
+
+      <GrowthPortfolioRequest sourcePage="/" />
 
       {/* CLOSING */}
       <section aria-labelledby="close-title" className="border-t border-border bg-surface">

@@ -1,3 +1,4 @@
+import GrowthPortfolioRequest from "@/components/sections/GrowthPortfolioRequest";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
@@ -100,6 +101,8 @@ export default function PartnershipPage() {
           <ul className="border-t border-border">{REMOTE_OPS_SCOPE.map((s) => <li key={s} className="border-b border-border py-3.5">{s}</li>)}</ul>
         </div>
       </section>
+
+      <GrowthPortfolioRequest sourcePage="/partnership" />
 
       <WhatHappensNext
         title="What happens next"
