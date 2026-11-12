@@ -1,3 +1,4 @@
+import PartnershipFitChecker from "@/components/v2/PartnershipFitChecker";
 import GrowthPortfolioRequest from "@/components/sections/GrowthPortfolioRequest";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -70,6 +71,8 @@ export default function PartnershipPage() {
       </section>
 
       <FitBand />
+
+      <PartnershipFitChecker />
 
       <section aria-labelledby="agreed-title">
         <div className="mx-auto max-w-[1280px] px-4 py-12 md:px-6 md:py-20 lg:px-8">

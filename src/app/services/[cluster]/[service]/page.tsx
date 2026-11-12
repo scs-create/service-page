@@ -135,6 +135,20 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         </div>
       </div>
 
+      <p className="mx-auto max-w-[1280px] px-4 pb-10 md:px-6 lg:px-8">
+        Prefer to chat?{" "}
+        <a
+          href={`https://wa.me/${SITE.whatsappHref}?text=${encodeURIComponent(`Hello SCS, I would like to ask about ${s.name} (${s.id}).`)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-service-id={s.id}
+          className="font-medium text-primary hover:underline"
+        >
+          Ask about this service on WhatsApp<span className="sr-only"> (opens in new tab)</span>
+        </a>
+        . {SITE.responsePromise}
+      </p>
+
       <WhatHappensNext
         steps={[
           { title: "You get in touch", text: "Book a call or send an enquiry." },

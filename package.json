@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p worker",
     "test": "node --import tsx --test tests/*.test.ts",
     "postbuild": "node scripts/prune-soft-404s.mjs && node scripts/flatten-rsc.mjs && node scripts/csp-hashes.mjs",
-    "check:site": "node scripts/check-site.mjs"
+    "check:site": "node scripts/check-site.mjs",
+    "snippets": "tsx scripts/social-snippets.ts"
   },
   "dependencies": {
     "js-yaml": "^5.5.0",

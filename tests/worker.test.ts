@@ -61,3 +61,18 @@ test("worker: the strict public policy never gains unsafe-eval", async () => {
   assert.equal(r.headers.get("Content-Security-Policy"), "script-src 'self'");
   assert.ok(!(await call("/api/auth")).headers.get("Content-Security-Policy")!.includes("unsafe-eval"));
 });
+
+// ---------- v2.1: weekly backup ----------
+test("backup: on Sundays the submissions go to the private bucket and the copy from four weeks earlier is removed", async () => {
+  const { weeklyBackup, backupKey } = await import("../worker/backup");
+  const puts: string[] = [], deletes: string[] = [];
+  const env = {
+    DB: { prepare: () => ({ bind: () => ({ run: async () => ({}), all: async () => ({ results: [{ id: "1" }, { id: "2" }] }) }) }) },
+    UPLOADS: { put: async (k: string) => void puts.push(k), delete: async (k: string | string[]) => void deletes.push(String(k)), get: async () => null },
+  } as unknown as import("../worker/types").Env;
+  const sunday = new Date("2026-11-15T01:00:00Z");
+  assert.deepEqual(await weeklyBackup(env, sunday), { rows: 2 });
+  assert.deepEqual(puts, ["backups/submissions-2026-11-15.json"]);
+  assert.deepEqual(deletes, [backupKey(new Date("2026-10-18T01:00:00Z"))]);
+  assert.equal(await weeklyBackup(env, new Date("2026-11-16T01:00:00Z")), null); // Monday: nothing
+});

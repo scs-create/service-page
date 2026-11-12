@@ -8,6 +8,7 @@
 //   /ingest/*          PostHog EU reverse proxy (worker/ingest.ts); analytics itself stays consent-gated
 //   /admin/*           Cloudflare Access token check (worker/access.ts) when configured, otherwise the v1 password gate;
 //                      /admin/submissions is the staff view of form submissions (worker/submissions.ts)
+import { weeklyBackup } from "./backup";
 import { accessConfigured, verifyAccess } from "./access";
 import { adminGate } from "./admin-auth";
 import { handleForm } from "./forms";
@@ -79,9 +80,10 @@ const worker = {
     }
   },
 
-  // Daily 01:00 UTC (02:00 WAT): six-month retention purge of D1 rows and their R2 uploads.
+  // Daily 01:00 UTC (02:00 WAT): six-month retention purge of D1 rows and their R2 uploads; on Sundays, the backup.
   async scheduled(_event: unknown, env: Env): Promise<void> {
     await purgeOld(env);
+    await weeklyBackup(env);
   },
 };
 
