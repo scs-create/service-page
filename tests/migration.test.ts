@@ -35,7 +35,7 @@ test("guides: every post has a published and a reviewed date", () => {
 });
 
 test("topic hubs: the six from the spec, real services and guides, official https sources, no fees", () => {
-  assert.deepEqual(TOPICS.map((t) => t.slug), ["company-registration", "post-incorporation-filings", "tax-registration", "data-protection", "doing-business-in-nigeria", "funding-readiness"]);
+  assert.deepEqual(TOPICS.map((t) => t.slug), ["company-formation", "post-incorporation-filings", "tax-registration", "data-protection", "doing-business-in-nigeria", "funding-readiness"]);
   const slugs = new Set(getAllPosts(new Date("2100-01-01")).map((p) => p.slug));
   for (const t of TOPICS) {
     for (const id of t.services) assert.ok(getServiceById(id), `${t.slug}: ${id}`);

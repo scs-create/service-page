@@ -39,7 +39,7 @@ export default function SiteSearch() {
         type="search"
         value={query}
         onChange={(e) => onChange(e.target.value)}
-        placeholder="For example: annual returns, NGO registration, payroll"
+        placeholder="For example: annual returns, NGO formation, payroll"
         className="min-h-12 w-full rounded-sm border px-3 text-base"
         autoComplete="off"
       />

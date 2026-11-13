@@ -60,7 +60,7 @@ export default function CorporateCollegePage() {
         </section>
 
         <section className="mb-14 max-w-[640px]">
-          <ExternalLinkCard label="Stephen Corporate Academy (SCA)" description="Our main academy, with its own website: courses, programmes and enrolment." href={SITE.academyUrl} />
+          <ExternalLinkCard label="Stephen Corporate Academy (SCA)" description={SITE.academyDescription} href={SITE.academyUrl} />
           <p className="mt-2"><ClientPlaceholder text="[CLIENT TO CONFIRM: SCA description]" /></p>
         </section>
 

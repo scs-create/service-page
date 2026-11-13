@@ -59,6 +59,9 @@ export const SITE = {
   // NEXT_PUBLIC_BOOKING_URL overrides it at build time; an empty value falls back to this default.
   bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL || "https://cal.com/support-stephen-corporate-services-scs/30min",
   academyUrl: "https://stephencorporateservicesacademy.com",
+  // Owner wording (13 November 2026). Used wherever the academy is described.
+  academyDescription:
+    "Stephen Corporate Academy (SCA) is a versatile online academy delivering tech, digital, professional, business, entrepreneurial, and corporate education for anyone willing to grow. We equip learners of all backgrounds with practical, future-ready skills, and the discipline, resilience, intelligence, and intentionality required to create value, earn income, and design the kind of professional or corporate life they choose.",
   // CAC website only. The old deep link to the public-search portal returned 404, so visitors are given instructions instead.
   cacUrl: "https://www.cac.gov.ng",
   rc: "9041457", // SCS's own CAC registration number (confirmed by the client)

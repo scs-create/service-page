@@ -15,13 +15,13 @@ test("nav: the seven items in the agreed order", () => {
   assert.match(header, /border-accent/); // 2px gold underline on the active item
 });
 
-test("nav: the mega-menu shows the 7 clusters, 3 services each, most requested first", () => {
+test("nav: the mega-menu shows the 8 clusters, up to 3 services each, most requested first", () => {
   assert.deepEqual(CLUSTERS.map((c) => c.name), [
-    "Strategy & Advisory", "Company Formation & Secretarial", "Compliance & Regulatory", "Finance & Accounting",
+    "Strategy & Advisory", "Company Formation & Secretarial", "Compliance & Regulatory", "Customer Care", "Finance & Accounting",
     "HR & Operations", "Technology & Digital", "Marketing & Communications",
   ]);
-  for (const c of CLUSTERS) assert.equal(c.top.length, 3, c.name);
-  assert.equal(CLUSTERS[1].top[0].label, "Company registration");
+  for (const c of CLUSTERS) assert.equal(c.top.length, c.slug === "customer-care" ? 2 : 3, c.name);
+  assert.equal(CLUSTERS[1].top[0].label, "Company formation");
 });
 
 test("nav: active state", () => {

@@ -24,7 +24,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHero breadcrumbs={[{ label: "Contact" }]} eyebrow="Contact" title="Talk to SCS" intro={`Choose whichever suits you. ${SITE.responsePromise}`}>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <div className={card}>
             <h2 className="font-sans text-lg font-semibold text-text">Book a Discovery Call</h2>
             <p className="mb-4 mt-1 flex-1 text-sm text-muted">30 minutes by video, at a time that suits you.</p>
@@ -41,6 +41,11 @@ export default function ContactPage() {
             <h2 className="font-sans text-lg font-semibold text-text">Request a proposal</h2>
             <p className="mb-4 mt-1 flex-1 text-sm text-muted">For organisations with a formal brief or tender.</p>
             <Link href={PROPOSAL_HREF} className="font-medium text-primary hover:underline">Request a proposal →</Link>
+          </div>
+          <div className={card}>
+            <h2 className="font-sans text-lg font-semibold text-text">Partner with SCS</h2>
+            <p className="mb-4 mt-1 flex-1 text-sm text-muted">For organisations that want ongoing support through the SCS Business Support Partnership.</p>
+            <Link href="/contact?topic=partnership#enquiry" data-track="partnership_cta" className="font-medium text-primary hover:underline">Start a partnership conversation →</Link>
           </div>
         </div>
       </PageHero>

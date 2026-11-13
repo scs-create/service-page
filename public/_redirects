@@ -11,7 +11,7 @@
 /services/corporate-and-commercial-advisory /services/strategy-and-advisory/corporate-and-commercial-advisory 301
 /services/corporate-communications-and-business-documentation /services/marketing-and-communications/corporate-communications-and-company-profiles 301
 /services/corporate-partnership-and-regulatory-business-support /services/compliance-and-regulatory/corporate-partnership-and-regulatory-business-support 301
-/services/customer-experience-and-customer-care /services/hr-and-operations/customer-service-outsourcing 301
+/services/customer-experience-and-customer-care /services/customer-care 301
 /services/data-analytics-and-business-intelligence /services/technology-and-digital/dashboards-and-business-intelligence 301
 /services/data-protection-privacy-and-information-governance /services/compliance-and-regulatory/data-protection-compliance 301
 /services/digital-marketing-and-brand-growth /services/marketing-and-communications 301
@@ -44,4 +44,10 @@
 /academy /corporate-college 301
 /who-we-help /clients 301
 /how-we-work /process 301
+# v2.1 (13 November 2026): formation wording and the Customer Care area. Old addresses keep working.
+/services/company-formation-and-secretarial/company-registration /services/company-formation-and-secretarial/company-formation 301
+/services/company-formation-and-secretarial/ngo-and-foundation-registration /services/company-formation-and-secretarial/ngo-and-foundation-formation 301
+/services/hr-and-operations/customer-service-outsourcing /services/customer-care/customer-service-outsourcing 301
+/services/marketing-and-communications/customer-loyalty-programmes /services/customer-care/customer-loyalty-programmes 301
+/corporate-college/corporate-school/topics/company-registration /corporate-college/corporate-school/topics/company-formation 301
 /academy/* /corporate-college/:splat 301

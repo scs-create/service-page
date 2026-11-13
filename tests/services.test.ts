@@ -6,9 +6,9 @@ import { CLUSTERS, SERVICES, servicesInCluster, v2LinkForV1 } from "../src/conte
 import v1Links from "../src/content/v2/v1-links.json";
 import hubs from "../src/content/v2/clusters.json";
 
-test("catalogue: 66 services in 7 clusters, the copy in src/ matches the build pack", () => {
+test("catalogue: 66 services in 8 clusters (v2.1 adds Customer Care), the copy in src/ matches the build pack", () => {
   assert.equal(SERVICES.length, 66);
-  assert.equal(CLUSTERS.length, 7);
+  assert.equal(CLUSTERS.length, 8);
   assert.deepEqual(JSON.parse(fs.readFileSync("src/content/v2/services.v2.json", "utf8")), JSON.parse(fs.readFileSync("docs/v2/03-services.v2.json", "utf8")));
   for (const c of CLUSTERS) assert.ok(servicesInCluster(c.slug).length > 0, c.slug);
 });

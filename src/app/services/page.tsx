@@ -32,7 +32,7 @@ export default function ServicesIndexPage() {
       </PageHero>
 
       <div className="mx-auto max-w-[1280px] px-4 py-12 md:px-6 md:py-20 lg:px-8">
-        <h2 className="type-h2 text-text">Seven areas of support</h2>
+        <h2 className="type-h2 text-text">Eight areas of support</h2>
         <span aria-hidden="true" className="mb-10 mt-4 block h-1 w-14 rounded-sm bg-accent" />
         <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {CLUSTERS.map((c) => {

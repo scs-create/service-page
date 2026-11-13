@@ -6,7 +6,7 @@
 export const HOME_HERO = {
   eyebrow: "Corporate services and business support for organisations worldwide",
   title: "One accountable partner for setting up, running and growing your organisation.",
-  lead: "Company registration, compliance and filings, company secretarial work, documentation and growth projects. Every engagement is scoped in writing and reviewed by our management team before delivery.",
+  lead: "Company formation, compliance and filings, company secretarial work, documentation and growth projects. Every engagement is scoped in writing and reviewed by our management team before delivery.",
   note: "30 minutes, by video. We respond within 24 hours.",
 };
 
@@ -88,9 +88,9 @@ export const REMOTE_OPS_SCOPE = ["Client intake", "Case and file administration"
 
 // Start here: 9 audiences (v2.1 adds corporations and investors, owner settings) plus the Service Finder (05-SITE-SPEC.md §3 H.3; links and wording from design/Main.dc.html).
 export const START_HERE = [
-  { href: "/clients/founders-and-smes", title: "I'm starting or formalising a business", text: "Choosing a structure, registration, first filings and tax registration." },
+  { href: "/clients/founders-and-smes", title: "I'm forming or formalising a business", text: "Choosing a structure, company formation, first filings and tax registration." },
   { href: "/clients/growing-companies", title: "I want an ongoing business partner", text: "One coordinator for filings, documentation, operations and growth." },
-  { href: "/clients/ngos-and-institutions", title: "I run a non-profit or institution", text: "NGO and foundation registration, governance and donor-compliance support." },
+  { href: "/clients/ngos-and-institutions", title: "I run a non-profit or institution", text: "NGO and foundation formation, governance and donor-compliance support." },
   { href: "/clients/doing-business-in-nigeria", title: "I'm setting up in a new market from abroad", text: "Company set-up explained plainly and handled remotely." },
   { href: "/partnership/remote-operations", title: "I need a remote operations partner", text: "Client intake, file and billing administration, research and back-office support." },
   { href: "/clients/multinational-corporations", title: "I represent an international or multinational corporation", text: "Entity records, filings and operations kept in order by one coordinator." },
@@ -123,7 +123,7 @@ export const AUDIENCES: Audience[] = [
     whoFor: ["Founders turning an idea into a registered business", "Sole traders and partnerships moving to a limited company", "Small businesses that registered but never completed the follow-up filings"],
     firstSteps: [
       { title: "Choose the structure", text: "A business name or a limited company, decided against your plans, not by default." },
-      { title: "Register with the CAC", text: "Name search, documents and filing with the company registry. In Nigeria that is the Corporate Affairs Commission (CAC)." },
+      { title: "Form the company", text: "Name search, documents and filing with the company registry in the country where you are setting up." },
       { title: "Register for tax", text: "Your Tax ID and the tax registrations your activities need." },
       { title: "Keep it in good standing", text: "A calendar of the annual returns and filings that follow registration." },
     ],
@@ -169,7 +169,7 @@ export const AUDIENCES: Audience[] = [
     whoFor: ["Foreign companies opening a Nigerian company", "Investors and diaspora founders managing a business from abroad", "Foreign-owned companies that need a local coordinator after set-up"],
     firstSteps: [
       { title: "A set-up plan", text: "Each registration and permit in the order it is needed, written down before you commit." },
-      { title: "Company registration", text: "Incorporation with the CAC, with documents signed and certified remotely where the rules allow." },
+      { title: "Company formation", text: "Incorporation with the CAC, with documents signed and certified remotely where the rules allow." },
       { title: "The registrations that follow", text: "Tax and the other registrations your plan needs, coordinated by one person." },
     ],
     services: ["CS-03", "SA-05", "CR-03", "CR-04", "CR-08", "HO-02"],

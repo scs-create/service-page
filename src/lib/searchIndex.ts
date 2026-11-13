@@ -9,7 +9,7 @@ import { getAllPosts } from "@/lib/posts";
 import type { SearchEntry } from "@/lib/search";
 
 const PAGES: SearchEntry[] = [
-  { title: "Services", text: "All 66 services in 7 areas, the Service Finder and managed support packages", href: "/services", kind: "Page" },
+  { title: "Services", text: "All 66 services in 8 areas, the Service Finder and managed support packages", href: "/services", kind: "Page" },
   { title: "Our process", text: "The six steps every engagement follows, and what we do and do not do", href: "/process", kind: "Page" },
   { title: "SCS Partnership", text: "A support plan agreed with each partner: one accountable coordinator", href: "/partnership", kind: "Page" },
   { title: "Remote operations partnership", text: "A Nigeria operations partner for international firms, on West Africa Time (UTC+1)", href: "/partnership/remote-operations", kind: "Page" },
@@ -18,7 +18,8 @@ const PAGES: SearchEntry[] = [
   { title: "Our standards", text: "Specialist vetting, management review, data protection, conflicts of interest and complaints", href: "/about/standards", kind: "Page" },
   { title: "Accessibility statement", text: "The accessibility standard this site works to, and how to report a problem", href: "/accessibility", kind: "Page" },
   { title: "Portfolio", text: "Selected client work you can check on the public register", href: "/portfolio", kind: "Page" },
-  { title: "Verification", text: "Client RC numbers and how to verify them on the CAC website", href: "/verification", kind: "Page" },
+  { title: "Nigeria: formation and compliance", text: "Agencies, obligations, tools and guides for Nigerian companies", href: "/nigeria", kind: "Page" },
+  { title: "Verification", text: "Client registration numbers and how to verify them on the public register", href: "/verification", kind: "Page" },
   { title: "Industries", text: "Sector-specific needs and relevant agencies", href: "/industries", kind: "Page" },
   { title: "Corporate College", text: "Request training; Stephen Corporate Academy; Corporate School blog", href: "/corporate-college", kind: "Page" },
   { title: "About SCS", text: "Leadership, approach, client lifecycle and sectors", href: "/about", kind: "Page" },

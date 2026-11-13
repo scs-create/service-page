@@ -63,7 +63,7 @@ export default function Home() {
             <aside aria-label="Registration record" className="mt-8 rounded-sm border border-border border-t-4 border-t-accent bg-bg p-6">
               <dl className="space-y-3 text-sm">
                 <div><dt className="text-muted">Company</dt><dd className="font-medium text-text">{SITE.titleName}</dd></div>
-                <div><dt className="text-muted">RC number</dt><dd className="tabular font-medium text-text">{SITE.rc} · Corporate Affairs Commission (CAC)</dd></div>
+                <div><dt className="text-muted">RC number</dt><dd className="tabular font-medium text-text">{SITE.rc} · registered company</dd></div>
                 <div><dt className="text-muted">Office</dt><dd className="font-medium text-text">SD20 Belham Estate, Karsana, FCT, Abuja</dd></div>
               </dl>
               <Link href="/verification" className="mt-4 inline-block text-sm font-medium text-primary hover:underline">Verify our registration →</Link>
@@ -71,7 +71,7 @@ export default function Home() {
           </div>
 
           <details className="rounded-sm border border-border bg-bg md:hidden">
-            <summary className="flex min-h-12 cursor-pointer items-center px-4 text-sm font-medium text-text">Registered with the CAC · RC {SITE.rc}</summary>
+            <summary className="flex min-h-12 cursor-pointer items-center px-4 text-sm font-medium text-text">Registered company · RC {SITE.rc}</summary>
             <div className="space-y-1 px-4 pb-4 text-sm text-muted">
               <p className="text-text">{SITE.titleName}</p>
               <p>SD20 Belham Estate, Karsana, FCT, Abuja</p>

@@ -234,7 +234,7 @@ Businesses should avoid:
 
 ## Conclusion
 
-Company registration establishes a formal corporate identity, but sound governance requires ongoing attention to statutory records, corporate decisions and filing obligations.
+Company formation establishes a formal corporate identity, but sound governance requires ongoing attention to statutory records, corporate decisions and filing obligations.
 
 By maintaining accurate registers, documenting decisions, tracking deadlines and reviewing compliance regularly, businesses can reduce avoidable risks and improve their readiness for investment, financing and commercial transactions.
 
@@ -245,4 +245,4 @@ By maintaining accurate registers, documenting decisions, tracking deadlines and
 1. **Corporate Affairs Commission: Resources Portal.** Official regulatory materials, forms and guidance. [Access CAC resources](https://www.cac.gov.ng/resources).
 1. **Corporate Affairs Commission: Public Notice on Penalties for Failure to File Annual Returns.** Official notice concerning enforcement of annual-return obligations. [Read the notice](https://www.cac.gov.ng/news/5210).
 1. **Corporate Affairs Commission: Post-Registration Service Timelines.** Information on available post-registration services and published processing timelines. [View service timelines](https://www.cac.gov.ng/services/service-timelines).
-1. **Corporate Affairs Commission: Official Company Registration Portal.** Access to the CAC's online company registration and post-incorporation services. [Visit the portal](https://icrp.cac.gov.ng/).
+1. **Corporate Affairs Commission: Official Company Registration Portal.** Access to the CAC's online company formation and post-incorporation services. [Visit the portal](https://icrp.cac.gov.ng/).

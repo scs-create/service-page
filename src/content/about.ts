@@ -1,3 +1,4 @@
+import { SITE } from "@/lib/site";
 import type { LeadershipProfile } from "@/lib/types";
 
 // ABOUT PAGE CONTENT. src/app/about/page.tsx is a pure renderer: edit, reorder, hide or add sections HERE
@@ -129,6 +130,12 @@ export const ABOUT_SECTIONS: AboutSection[] = [
     },
   },
   { type: "vision-mission" },
+  {
+    type: "text",
+    eyebrow: "Training",
+    title: "Stephen Corporate Academy (SCA)",
+    paragraphs: [SITE.academyDescription],
+  },
   { type: "process" },
   { type: "journey" },
   { type: "industries" },

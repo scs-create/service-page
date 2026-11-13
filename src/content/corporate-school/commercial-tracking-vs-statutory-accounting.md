@@ -786,7 +786,7 @@ Businesses that use both are better equipped to identify problems early, manage 
 The following resources provide useful background on financial reporting, accounting records, business finance and management information:
 
 - **Financial Reporting Council of Nigeria:** Guidance and resources relating to financial reporting and applicable standards. [Financial Reporting Council of Nigeria](https://frcnigeria.gov.ng/)
-- **Corporate Affairs Commission:** Company registration, statutory filings and relevant corporate compliance resources. [Corporate Affairs Commission Nigeria](https://www.cac.gov.ng/)
+- **Corporate Affairs Commission:** Company formation, statutory filings and relevant corporate compliance resources. [Corporate Affairs Commission Nigeria](https://www.cac.gov.ng/)
 - **Nigeria Revenue Service (NRS):** The federal tax authority (formerly the Federal Inland Revenue Service). Confirm current tax administration arrangements and requirements directly with the NRS. [Nigeria Revenue Service](https://www.nrs.gov.ng/)
 - **International Federation of Accountants:** Professional resources on accounting, financial management and the role of accountants in supporting business decisions. [International Federation of Accountants](https://www.ifac.org/)
 - **U.S. Small Business Administration:** Practical guidance on financial management, cash flow and business planning. [U.S. Small Business Administration](https://www.sba.gov/business-guide/manage-your-business/manage-your-finances)

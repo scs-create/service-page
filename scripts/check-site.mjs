@@ -24,9 +24,16 @@ export const BANNED = [
   // v2.1 house standards (SCS Knowledge Register, 5 November 2026): the offer is the Partnership; the academy is
   // Stephen Corporate Academy (SCA).
   "retainership", "retainer", "scs academy",
+  // Founder, 12 November 2026: say "formation". Exceptions are in BANNED_ALLOW and docs/v2/V2.1-CHANGES.md.
+  "company registration", "business registration",
 ];
 // The only allowed uses: the tagline (02-DECISIONS.md §2.11) and a real client's registered name.
-const BANNED_ALLOW = ["Elevate Your Company, Go Global.", "Light Bearers Education & Empowerment Foundation"];
+const BANNED_ALLOW = [
+  "Elevate Your Company, Go Global.", "Light Bearers Education & Empowerment Foundation",
+  // The house track-record line, word for word (SCS Knowledge Register), and the registry's own portal name.
+  "Business registrations guided through the CAC by our founding team", "business registrations guided through the CAC by our founding team",
+  "Official Company Registration Portal",
+];
 // Final legal pages keep their v1 wording (owner ruling); the word check does not apply to them.
 const KEPT_PAGES = new Set(["/privacy", "/terms", "/cookies", "/disclaimer", "/data-protection"]);
 

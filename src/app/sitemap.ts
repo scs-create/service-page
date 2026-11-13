@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const legal = ([["/terms", terms], ["/privacy", privacy], ["/cookies", cookies]] as const)
     .filter(([, d]) => !hasPlaceholders(d as unknown as LegalDocumentData))
     .map(([path]) => ({ url: `${SITE.url}${path}`, priority: 0.3 }));
-  const pages = ["", "/services", "/clients", "/process", "/partnership", "/partnership/remote-operations", "/portfolio", "/industries", "/tools", "/faq", "/verification", "/corporate-college", "/corporate-college/corporate-school", "/about", "/about/standards", "/career", "/contact", "/contact/proposal", "/accessibility", "/search", "/career/expert-network"];
+  const pages = ["", "/services", "/clients", "/process", "/partnership", "/partnership/remote-operations", "/portfolio", "/industries", "/tools", "/faq", "/verification", "/nigeria", "/corporate-college", "/corporate-college/corporate-school", "/about", "/about/standards", "/career", "/contact", "/contact/proposal", "/accessibility", "/search", "/career/expert-network"];
   return [
     ...pages.map((r) => ({ url: `${SITE.url}${r}`, priority: r === "" ? 1 : 0.8 })),
     ...TOOLS.map((t) => ({ url: `${SITE.url}${t.href}`, priority: 0.7 })),

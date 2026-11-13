@@ -1,7 +1,7 @@
 {
   "id": "CR-02",
   "status": "approved",
-  "whoFor": "Companies that need to identify, record and file their persons with significant control (PSC) with the CAC.",
+  "whoFor": "Companies that need to identify, record and file their persons with significant control (PSC) with the company registry.",
   "benefits": [
     {
       "title": "Clarity on who counts",
@@ -19,7 +19,7 @@
   "whatYouReceive": [
     "A review of ownership and control to identify each PSC",
     "A PSC register",
-    "Preparation and submission of the PSC filing with the CAC",
+    "Preparation and submission of the PSC filing with the company registry",
     "A note of when the next update is due"
   ],
   "whatYouProvide": [
@@ -28,7 +28,7 @@
     "Your written authority for SCS to file"
   ],
   "doesNotInclude": [
-    "A promise of when the CAC will process the filing",
+    "A promise of when the company registry will process the filing",
     "Investigations into ownership you do not disclose"
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "CS-01",
   "status": "approved",
-  "whoFor": "Founders and investors, in Nigeria or abroad, registering a private company or a business name with the Corporate Affairs Commission (CAC), Nigeria's company registry.",
+  "whoFor": "Founders and investors, wherever they are based, forming a private company or registering a business name with the company registry.",
   "benefits": [
     {
       "title": "The right structure",
@@ -13,13 +13,13 @@
     },
     {
       "title": "One person to ask",
-      "text": "A named coordinator follows the application until the CAC responds."
+      "text": "A named coordinator follows the application until the company registry responds."
     }
   ],
   "whatYouReceive": [
     "A structure recommendation for your plans",
     "Name availability search and reservation",
-    "Preparation and submission of the registration on the CAC portal",
+    "Preparation and submission of the application on the registry's portal",
     "Your certificate and registration documents, with a list of the filings that come next"
   ],
   "whatYouProvide": [
@@ -29,7 +29,7 @@
     "Your written authority for SCS to file on your behalf"
   ],
   "doesNotInclude": [
-    "A promise of when the CAC will process the application, or of its decision",
+    "A promise of when the company registry will process the application, or of its decision",
     "Tax registration, which sits under Tax registration and compliance",
     "Licences and permits for regulated activities"
   ]

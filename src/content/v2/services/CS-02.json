@@ -1,7 +1,7 @@
 {
   "id": "CS-02",
   "status": "approved",
-  "whoFor": "Non-profits, foundations, associations, schools and faith organisations registering as incorporated trustees with the CAC.",
+  "whoFor": "Non-profits, foundations, associations, schools and faith organisations forming as incorporated trustees with the company registry.",
   "benefits": [
     {
       "title": "A sound constitution",
@@ -19,8 +19,8 @@
   "whatYouReceive": [
     "Guidance on the trustee structure and objects",
     "Name availability search and reservation",
-    "Preparation of the constitution and the CAC application",
-    "Submission and follow-up until the CAC responds, then your registration documents"
+    "Preparation of the constitution and the registry application",
+    "Submission and follow-up until the company registry responds, then your formation documents"
   ],
   "whatYouProvide": [
     "Proposed names, aims and objects",
@@ -29,7 +29,7 @@
     "Your written authority for SCS to file on your behalf"
   ],
   "doesNotInclude": [
-    "A promise of when the CAC will process the application, or of its decision",
+    "A promise of when the company registry will process the application, or of its decision",
     "Tax exemption applications, which are scoped separately"
   ]
 }

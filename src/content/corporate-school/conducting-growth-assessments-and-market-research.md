@@ -815,6 +815,6 @@ The following resources provide useful guidance for market research, business pl
 
 - [U.S. Small Business Administration: Market Research and Competitive Analysis](https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis): Guidance on assessing demand, market size, customer characteristics, and competition.
 - [National Bureau of Statistics, Nigeria](https://www.nigerianstat.gov.ng/): An official source for Nigerian economic and statistical information that may support market analysis.
-- [Corporate Affairs Commission, Nigeria](https://www.cac.gov.ng/): Official company registration and corporate information resources, useful for relevant business research. Registration information should not be treated as a complete measure of active market demand.
+- [Corporate Affairs Commission, Nigeria](https://www.cac.gov.ng/): Official company formation and corporate information resources, useful for relevant business research. Registration information should not be treated as a complete measure of active market demand.
 - [International Trade Centre: Market Analysis Tools](https://www.intracen.org/resources/tools): Resources that can help businesses investigate international markets and trade opportunities.
 - [World Bank Enterprise Surveys](https://www.enterprisesurveys.org/): Business survey data and analysis that may help researchers understand private-sector operating conditions across economies.

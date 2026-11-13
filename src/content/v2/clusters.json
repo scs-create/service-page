@@ -7,11 +7,15 @@
     },
     "company-formation-and-secretarial": {
       "status": "approved",
-      "covers": "Company Formation & Secretarial covers choosing and registering the right entity with the Corporate Affairs Commission (CAC), Nigeria's company registry, and then keeping its corporate records in order: board and shareholder documents, registers, ownership and structure changes. Founders and investors abroad can complete every step remotely."
+      "covers": "Company Formation & Secretarial covers choosing and forming the right entity with the company registry, and then keeping its corporate records in order: board and shareholder documents, registers, ownership and structure changes. Founders and investors abroad can complete every step remotely."
     },
     "compliance-and-regulatory": {
       "status": "approved",
       "covers": "Compliance & Regulatory keeps your organisation in good standing after registration: annual returns, beneficial ownership, tax registration and recurring returns, licences and permits, and data protection. We map every obligation, track the dates and file within the agreed scope."
+    },
+    "customer-care": {
+      "status": "draft",
+      "covers": "Customer Care covers how your organisation looks after its customers: customer-care programmes, outsourced support desks and loyalty programmes that keep customers coming back."
     },
     "finance-and-accounting": {
       "status": "approved",

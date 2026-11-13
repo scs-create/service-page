@@ -6,7 +6,7 @@
 /services/corporate-and-commercial-advisory /services/strategy-and-advisory/corporate-and-commercial-advisory 301
 /services/corporate-communications-and-business-documentation /services/marketing-and-communications/corporate-communications-and-company-profiles 301
 /services/corporate-partnership-and-regulatory-business-support /services/compliance-and-regulatory/corporate-partnership-and-regulatory-business-support 301
-/services/customer-experience-and-customer-care /services/hr-and-operations/customer-service-outsourcing 301
+/services/customer-experience-and-customer-care /services/customer-care 301
 /services/data-analytics-and-business-intelligence /services/technology-and-digital/dashboards-and-business-intelligence 301
 /services/data-protection-privacy-and-information-governance /services/compliance-and-regulatory/data-protection-compliance 301
 /services/digital-marketing-and-brand-growth /services/marketing-and-communications 301

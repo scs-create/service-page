@@ -1,4 +1,4 @@
-// Corporate School topic hubs (docs/v2/05-SITE-SPEC.md §1): company registration, post-incorporation filings, tax
+// Corporate School topic hubs (docs/v2/05-SITE-SPEC.md §1): company formation, post-incorporation filings, tax
 // registration (NRS), data protection (NDPA), doing business in Nigeria, funding readiness. Copy approved by the owner
 // approval. Facts follow 09-RESEARCH-SUMMARY.md: only settled points are stated, each regulator is linked to its
 // official website, and there are no fees, fee figures or processing times.
@@ -16,8 +16,8 @@ export const TOPICS_REVIEWED = "2026-11-03"; // when the hubs and their sources 
 
 export const TOPICS: Topic[] = [
   {
-    slug: "company-registration",
-    name: "Company registration",
+    slug: "company-formation",
+    name: "Company formation",
     intro: "Registering a business name, a private company or an incorporated trustee with the Corporate Affairs Commission (CAC), Nigeria's company registry, and choosing the right one first.",
     points: [
       "The difference between a business name, a private limited company and an incorporated trustee",
@@ -76,7 +76,7 @@ export const TOPICS: Topic[] = [
     name: "Doing business in Nigeria",
     intro: "For foreign companies, investors and diaspora founders: the usual sequence for setting up and operating a company in Nigeria, and which agencies are involved at each step.",
     points: [
-      "Company registration with the CAC",
+      "Company formation with the CAC",
       "The registrations and permits that commonly follow for foreign-owned companies, confirmed for your plan",
       "Tax registration with the NRS",
       "Working remotely with a coordinator in Nigeria, on West Africa Time (UTC+1)",

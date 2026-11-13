@@ -32,6 +32,7 @@ export const COMPANY_LINKS: NavLink[] = [
   { href: "/about/standards", label: "Our standards" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/verification", label: "Verification" },
+  { href: "/nigeria", label: "Nigeria" },
   { href: "/tools", label: "Tools" },
   { href: "/corporate-college", label: "Corporate College" },
   { href: "/career", label: "Join us" },
