@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { CLUSTERS } from "@/lib/navClusters";
+import Concierge from "@/components/v2/Concierge";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import JsonLd from "@/components/ui/JsonLd";
@@ -111,6 +112,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <MobileBar />
         <TrackClicks />
         <UtmCapture />
+        <Concierge />
         <Analytics />
       </body>
     </html>

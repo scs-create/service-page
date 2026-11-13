@@ -47,6 +47,8 @@ type *Secret*):
 | `FILE_LINK_SECRET` | Signed download links in the submissions view (any long random text) | `docs/v2/ADMIN-ACCESS-SETUP.md` |
 | `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD` | Cloudflare Access in front of `/admin` | Step 11 |
 | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | CMS sign-in | Step 12 |
+| `SHEET_WEBHOOK_URL`, `SHEET_WEBHOOK_SECRET` | Copying leads to the Google Sheet | `docs/v2/LEADS-SHEET-SETUP.md` |
+| `ANTHROPIC_API_KEY` | The SCS Concierge chatbot. It stays off until this is set. The monthly limit and the model are the variables `CONCIERGE_MONTHLY_LIMIT_USD` and `CONCIERGE_MODEL` in `wrangler.jsonc` | `docs/v2/REVIEW-2026-11-12.md` |
 | `ADMIN_USER`, `ADMIN_PASSWORD` | Fallback `/admin` password, only until Access is on | — |
 
 Until a secret is set, the part that needs it stays closed: forms answer "not available right now", and `/admin`

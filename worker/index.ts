@@ -8,6 +8,7 @@
 //   /ingest/*          PostHog EU reverse proxy (worker/ingest.ts); analytics itself stays consent-gated
 //   /admin/*           Cloudflare Access token check (worker/access.ts) when configured, otherwise the v1 password gate;
 //                      /admin/submissions is the staff view of form submissions (worker/submissions.ts)
+//   /api/concierge     SCS Concierge chatbot, off until ANTHROPIC_API_KEY is set (worker/concierge.ts)
 //   /api/portal/*, /admin/portal   client portal, off unless PORTAL_ENABLED is "true" (worker/portal.ts)
 import { weeklyBackup } from "./backup";
 import { accessConfigured, verifyAccess } from "./access";
@@ -19,6 +20,7 @@ import { finishAuth, startAuth } from "./oauth";
 import { handleSubmissions } from "./submissions";
 import { purgeOld } from "./retention";
 import { handlePortalAdmin, handlePortalApi, purgePortal } from "./portal";
+import { handleConcierge } from "./concierge";
 import type { Env } from "./types";
 
 // Only the default export may be a value export: Workers treats every named value export as an entrypoint.
@@ -67,6 +69,12 @@ async function route(request: Request, env: Env, ctx?: { waitUntil(p: Promise<un
     const res = pathname === "/api/auth" ? startAuth(request, env) : await finishAuth(request, env);
     const headers = new Headers(res.headers);
     for (const [k, v] of Object.entries(SECURITY_HEADERS)) if (k !== "Content-Security-Policy" || !headers.has(k)) headers.set(k, v);
+    return new Response(res.body, { status: res.status, headers });
+  }
+  if (pathname === "/api/concierge" || pathname === "/api/concierge/status") {
+    const res = await handleConcierge(request, env, pathname);
+    const headers = new Headers(res.headers);
+    for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
     return new Response(res.body, { status: res.status, headers });
   }
   if (pathname.startsWith("/api/portal/")) {

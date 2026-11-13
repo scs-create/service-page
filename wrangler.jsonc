@@ -38,7 +38,11 @@
     "NOTIFY_SALES": "sales@stephencorporateservices-scs.com",
     "NOTIFY_CONTACT": "contact@stephencorporateservices-scs.com",
     // Client portal switch (docs/CLIENT_PORTAL_PLAN.md §6): off here; the deploy workflow turns it on for review builds only.
-    "PORTAL_ENABLED": "false"
+    "PORTAL_ENABLED": "false",
+    // SCS Concierge (worker/concierge.ts): the monthly spending limit in US dollars, and the model. The chatbot is
+    // off until the ANTHROPIC_API_KEY secret is set.
+    "CONCIERGE_MONTHLY_LIMIT_USD": "10",
+    "CONCIERGE_MODEL": "claude-opus-5-5"
   }
   // Secrets (never here): TURNSTILE_SECRET, RESEND_API_KEY, ADMIN_USER, ADMIN_PASSWORD.
 }
