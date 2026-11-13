@@ -1,82 +1,102 @@
-# Client & Partner Portal — phase-two plan
+# Client portal: plan
 
-Status: **plan only, not built.** The launch site has no public login. Editors use `/admin` (Decap CMS, GitHub login); staff use Google Workspace. `/portal` is a mock-data prototype that returns 404 in production.
+Written 13 November 2026, before any portal code, on the CEO's instruction. It replaces the phase-two note from v1.
+The portal holds client data, so this plan sets out what is held, who can see it, the data protection points and how
+long it is kept. The portal is built behind a switch that is **off on the live site**; it runs only on the review
+address until the owners switch it on.
 
-## 1. What the portal is for
-One secure place where an SCS client or partner can:
-- see each engagement and where it sits in **Assess → Structure → Comply → Improve → Grow**;
-- see the documents SCS needs from them, and upload them;
-- download what SCS delivers (certificates, filings, contracts, policies, reports);
-- see upcoming compliance deadlines (annual returns, renewals, filings) per company;
-- message the SCS team about an engagement, so nothing is lost in WhatsApp or personal email.
+## 1. What it is
 
-Out of scope for phase two: payments, e-signature, public sign-up (accounts are created by SCS only).
+One portal with a view for each client type. A client signs in and sees only their own organisation's items.
 
-## 2. Roles
+| Client type | What the view leads with |
+| --- | --- |
+| Founders | Formation and filing status, documents and certificates, compliance calendar, invoices |
+| Corporations | Entity records and filings, compliance calendar, documents, invoices |
+| Investors | Records reviews and their findings, documents |
+| Partners | Quarterly Business Check-Up and Business Growth Report, projects, compliance calendar, documents, invoices |
 
-| Role | Who | Can | Cannot |
-|---|---|---|---|
-| **Client** | A contact at a client company | View own companies' engagements, documents, deadlines; upload requested documents; message SCS | See any other client; delete SCS deliverables |
-| **Partner** | External specialist engaged by SCS (tax consultant, company secretary, DPO, etc.) | View and work on engagements they are assigned to; upload deliverables | See unassigned engagements or client lists; export data |
-| **Staff** | SCS team member | Create engagements, request documents, upload deliverables, manage deadlines for assigned clients | Manage users or roles; change audit settings |
-| **Admin** | Founders / designated managers | Everything staff can do, plus invite/disable users, assign roles, view the audit log, run data-subject requests | Bypass MFA or the audit log |
+Four kinds of item, the same for every type: **engagements** (title, status, note), **invoices** (title, status;
+no amounts are shown, in line with the rule that fee amounts are never published), **documents and certificates**
+(files the client may download) and **compliance dates** (title, due date, status).
 
-Access is per company and per engagement (row-level), never "all clients" by default. One person can belong to several client companies.
+Clients cannot change anything. They read, and they download their own documents.
 
-## 3. Recommended stack
-- **Authentication: Supabase Auth** (or Clerk if SCS prefers a fully managed admin UI). Reasons: email magic links and passwords, TOTP MFA, and roles enforced in the database with row-level security, so a bug in the page code cannot leak another client's files. Staff can sign in with Google Workspace (SSO/OAuth), so there's no extra password.
-- **Data and files:** Supabase Postgres + Supabase Storage (private buckets, short-lived signed download links, per-row access policies).
-- **App:** a separate Next.js app on a subdomain (`portal.stephencorporateservices-scs.com`) with dynamic rendering, deployed on Netlify. The marketing site stays static and fast; the portal's security headers (strict CSP with nonces) don't affect it.
-- **Email:** transactional notices (document requested, deliverable ready, deadline in 30 days) from Google Workspace SMTP or a transactional provider.
+## 2. Data held
 
-## 4. Data protection (Nigeria Data Protection Act 2023)
-- **Roles:** for client documents SCS is usually a data **processor** acting for the client; for its own client contacts it is a **controller**. The Terms (Part 2) already describe this; the portal must match it.
-- **Lawful basis and notice:** contract performance for engagement data. Update the Privacy Notice (service providers, location, retention) before launch.
-- **Location and transfers:** choose the hosting region closest to Nigeria that the provider supports, and record the cross-border transfer basis (sections 41–43 NDPA: adequacy, contractual clauses or another permitted ground) in the transfer register. Sign the provider's data processing agreement.
-- **Minimisation:** store only what an engagement needs. No BVN, card or bank login data. Identity documents only where a filing requires them, and deleted once the filing is done.
-- **Retention:** per-document-type rules (for example, engagement records for the life of the engagement plus the legal period). Automatic deletion jobs, with a deletion log.
-- **Security:** encryption in transit and at rest, private storage, signed URLs that expire within minutes, audit log of every view, upload, download and permission change, and backups with tested restore.
-- **Rights:** admins can export or delete a person's data to answer access/erasure requests within the Privacy Notice deadline.
-- **Breaches:** documented incident process. The NDPC must be notified within 72 hours where required, and clients without undue delay (Terms §15).
-- **DPIA:** complete a data protection impact assessment before go-live, since the portal will hold identity and corporate documents at scale.
+| Data | Where | Notes |
+| --- | --- | --- |
+| Client login: name, email, organisation, client type, active or not | D1 `portal_clients` | Created by staff only; there is no self sign-up |
+| Sign-in links | D1 `portal_tokens` | Only a SHA-256 hash of each link is stored; a link works once, for 15 minutes |
+| Sessions | D1 `portal_sessions` | Only a hash of the session cookie is stored; a session lasts 12 hours |
+| Items (engagements, invoices, documents, dates) | D1 `portal_items` | Titles, statuses, notes and dates entered by staff |
+| Document files | Private R2 bucket, under `portal/<client id>/` | Never public; streamed to the signed-in owner only |
+| Audit trail | D1 `portal_audit` | Who created or removed a login, who added or removed an item, each sign-in; no document contents |
 
-## 5. Security requirements
-- **MFA mandatory** for staff and admin (TOTP authenticator app, with recovery codes). Optional at first for clients and partners, mandatory later.
-- Session timeout after inactivity; device/session list with "sign out everywhere".
-- No public sign-up. Invitations expire after 72 hours.
-- Upload checks: file-type allowlist (PDF, JPG, PNG, DOCX), size limit, malware scan before staff can open a file.
-- Rate limiting on sign-in; alerts on repeated failures.
-- An independent penetration test before go-live.
+Not held: passwords (there are none), payment card or bank details, invoice amounts, national ID numbers, and
+anything about a client's own customers or staff. Staff must not upload documents containing those unless the
+engagement needs the client to have them back.
 
-## 6. Document sharing flow
-1. Staff create an engagement and a **document request** ("Certified ID of directors").
-2. The client gets an email with a link that leads to sign-in, not straight to a file.
-3. The client uploads. The file is scanned, then staff are notified.
-4. Staff review it and mark it accepted, or ask for a replacement with a reason.
-5. Deliverables are uploaded by staff or partners and released to the client, who is notified.
-6. Every step is written to the audit log.
+## 3. Access rules
 
-## 7. Build estimate (indicative, for one experienced developer)
+- **Clients** sign in with an email magic link. The sign-in page gives the same answer whether or not an address is
+  registered, so nobody can test which addresses are clients. Sign-in requests are rate limited.
+- The session cookie is `HttpOnly`, `Secure` and `SameSite=Strict`. Every request for data checks the session and
+  returns only rows whose `client_id` matches it. A document is served only if it belongs to that client.
+- **Staff** manage logins and items at `/admin/portal`, behind the same gate as the rest of `/admin` (Cloudflare
+  Access once it is set up; the password gate until then). Changes there are accepted only from this site's own
+  pages.
+- **Who creates and removes logins:** to be named by the owners (question 1 below). Until then, anyone who can open
+  `/admin` can. Removing a login ends that client's sessions at once.
+- Portal pages are `noindex`, are left out of the sitemap, and are never cached.
+- No analytics events carry portal data. The portal sends nothing to PostHog beyond the ordinary page view, and only
+  with the visitor's consent, as on the rest of the site.
 
-| Phase | Scope | Effort |
-|---|---|---|
-| 0 | DPIA, data map, provider agreements, Privacy Notice update | 1 week (with counsel) |
-| 1 | Auth, roles, MFA, invitations, company/engagement model, audit log | 2–3 weeks |
-| 2 | Document requests, uploads, scanning, deliverables, signed downloads | 2 weeks |
-| 3 | Compliance deadlines per company, email notices | 1–2 weeks |
-| 4 | Messaging per engagement | 1 week |
-| 5 | Hardening, accessibility (WCAG 2.2 AA), penetration test, pilot with 3–5 clients | 2 weeks |
-| | **Total** | **about 9–11 weeks** |
+## 4. Nigeria Data Protection Act 2023 (NDPA) points
 
-## 8. Running cost (indicative; check current pricing before committing)
-- Auth + database + storage (Supabase Pro or equivalent): low tens of US dollars a month at pilot scale, rising with storage and users.
-- Hosting (Netlify): covered by the current plan at pilot scale. Watch function and bandwidth limits.
-- Malware scanning and transactional email: usage-based, usually small at pilot scale.
-- One-off: penetration test and legal review of the DPIA and Privacy Notice.
+| Point | How the portal meets it |
+| --- | --- |
+| Lawful basis | Performance of the client's contract with SCS, and SCS's legitimate interest in giving clients their own records. No marketing use |
+| Transparency | The Privacy Notice needs a short portal section before the portal goes live (question 3) |
+| Data minimisation | Only the fields in §2; no amounts, IDs or third-party data |
+| Accuracy | Staff can correct any item; the client can ask through their coordinator |
+| Storage limitation | §5 below |
+| Security | Hashed links and sessions, single-use links, private file store, per-client checks on every request, audit trail, Cloudflare Access for staff |
+| Data subject rights | A client can ask to see, correct or delete their data through privacy@. Deleting a login deletes its items, files, links and sessions |
+| Processors | Cloudflare (hosting, database, files) and Resend (the sign-in email). Both are already named in the Privacy Notice for the forms |
+| Cross-border transfer | Cloudflare and Resend process data outside Nigeria, as for the forms. The same safeguards and notice wording apply |
+| Breach response | The audit trail shows sign-ins and changes. A suspected breach goes to the Founder the same day; the NDPA's 72-hour notification clock applies where the breach is likely to risk people's rights |
+| Impact assessment | A short data protection impact assessment is advisable before real client data is loaded (question 4) |
 
-## 9. Decisions SCS needs to make before building
-1. Who is the portal admin (named people)?
-2. Clients only first, or clients and partners together?
-3. Which document types and which retention periods?
-4. Supabase (recommended) or a fully managed identity provider such as Clerk?
-5. Budget and target pilot date.
+SCS Ltd is not a law firm. Matters handled by SCS Attorneys & Solicitors do not go in this portal.
+
+## 5. Retention
+
+| Data | Kept for |
+| --- | --- |
+| Sign-in links | 15 minutes; expired links are deleted by the nightly job |
+| Sessions | 12 hours; expired sessions are deleted by the nightly job |
+| A client's items and files | While the login is active |
+| After a login is removed | Items, files, links and sessions are deleted at once. The audit rows keep only the client id and the action |
+| Audit trail | 24 months (proposed; question 2) |
+| Weekly backup | The weekly backup covers form submissions only. Portal tables are not in it yet (question 5) |
+
+## 6. The switch
+
+- Worker variable `PORTAL_ENABLED`. It is `"false"` in `wrangler.jsonc`. The deploy workflow sets it to `"true"`
+  only for review builds (before cutover, or on a branch). With it off, every portal address returns 404, the API
+  included.
+- The portal page is built only when `NEXT_PUBLIC_ENABLE_PORTAL_PROTOTYPE` is `"true"`, which the same workflow sets
+  only for review builds.
+- To go live later: an owner decision recorded in `docs/v2/02-DECISIONS.md`, the answers below, then one change to
+  the workflow.
+
+## 7. Open questions for the owners
+
+1. Who creates and removes logins? (The instruction left the name blank.)
+2. Is 24 months right for the audit trail?
+3. Approve a portal paragraph for the Privacy Notice. It changes a legal page, so the Founder must word or approve it.
+4. Who carries out the impact assessment before real data is loaded?
+5. Should portal tables be added to the weekly backup?
+6. Should invoices show amounts to the signed-in client? They are private pages, but the default follows the
+   no-amounts rule.

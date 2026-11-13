@@ -66,7 +66,9 @@ jobs:
           # As in Build: on failure, the end of the output becomes a run annotation.
           note() { echo "::error title=$1::$(tail -n 30 "$2" | sed 's/[[:cntrl:]]//g' | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"; }
           npx wrangler d1 migrations apply DB --remote 2>&1 | tee migrate.log || { note "Migrations failed" migrate.log; exit 1; }
-          npx wrangler deploy --message "${NEXT_PUBLIC_SITE_ENV} ${GITHUB_REF_NAME} ${GITHUB_SHA::7}" 2>&1 | tee deploy.log ||
+          # The client portal runs on review builds only (docs/CLIENT_PORTAL_PLAN.md §6).
+          portal=""; [ "$NEXT_PUBLIC_SITE_ENV" != "production" ] && portal="--var PORTAL_ENABLED:true"
+          npx wrangler deploy $portal --message "${NEXT_PUBLIC_SITE_ENV} ${GITHUB_REF_NAME} ${GITHUB_SHA::7}" 2>&1 | tee deploy.log ||
             { note "Deploy failed" deploy.log; exit 1; }
           url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1 || true)
           [ -n "$url" ] && echo "::notice title=Review address::$url"

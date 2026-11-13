@@ -8,6 +8,7 @@
 //   /ingest/*          PostHog EU reverse proxy (worker/ingest.ts); analytics itself stays consent-gated
 //   /admin/*           Cloudflare Access token check (worker/access.ts) when configured, otherwise the v1 password gate;
 //                      /admin/submissions is the staff view of form submissions (worker/submissions.ts)
+//   /api/portal/*, /admin/portal   client portal, off unless PORTAL_ENABLED is "true" (worker/portal.ts)
 import { weeklyBackup } from "./backup";
 import { accessConfigured, verifyAccess } from "./access";
 import { adminGate } from "./admin-auth";
@@ -17,6 +18,7 @@ import { proxyIngest } from "./ingest";
 import { finishAuth, startAuth } from "./oauth";
 import { handleSubmissions } from "./submissions";
 import { purgeOld } from "./retention";
+import { handlePortalAdmin, handlePortalApi, purgePortal } from "./portal";
 import type { Env } from "./types";
 
 // Only the default export may be a value export: Workers treats every named value export as an entrypoint.
@@ -30,8 +32,13 @@ async function gate(request: Request, env: Env): Promise<Response | null> {
 }
 
 async function admin(request: Request, env: Env, pathname: string): Promise<Response> {
-  const submissions = pathname === "/admin/submissions" || pathname.startsWith("/admin/submissions/");
-  const res = (await gate(request, env)) ?? (submissions ? await handleSubmissions(request, env, pathname) : await env.ASSETS.fetch(request));
+  const portal = pathname === "/admin/portal" || pathname.startsWith("/admin/portal/");
+  const submissions = portal || pathname === "/admin/submissions" || pathname.startsWith("/admin/submissions/");
+  // After the gate, the Access header names the member of staff (it is only trusted once the gate has passed).
+  const actor = request.headers.get("cf-access-authenticated-user-email") ?? "staff";
+  const res =
+    (await gate(request, env)) ??
+    (portal ? await handlePortalAdmin(request, env, pathname, actor) : submissions ? await handleSubmissions(request, env, pathname) : await env.ASSETS.fetch(request));
   const headers = new Headers(res.headers);
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
   headers.set("Content-Security-Policy", submissions ? SUBMISSIONS_CSP : ADMIN_CSP);
@@ -62,6 +69,13 @@ async function route(request: Request, env: Env, ctx?: { waitUntil(p: Promise<un
     for (const [k, v] of Object.entries(SECURITY_HEADERS)) if (k !== "Content-Security-Policy" || !headers.has(k)) headers.set(k, v);
     return new Response(res.body, { status: res.status, headers });
   }
+  if (pathname.startsWith("/api/portal/")) {
+    const res = await handlePortalApi(request, env, pathname);
+    const headers = new Headers(res.headers);
+    for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
+    headers.set("X-Robots-Tag", "noindex, nofollow");
+    return new Response(res.body, { status: res.status, headers });
+  }
   if (pathname.startsWith("/api/")) return json(404, { ok: false, error: "not_found" });
   if (pathname === "/ingest" || pathname.startsWith("/ingest/")) return proxyIngest(request, ctx);
 
@@ -84,6 +98,7 @@ const worker = {
   async scheduled(_event: unknown, env: Env): Promise<void> {
     await purgeOld(env);
     await weeklyBackup(env);
+    await purgePortal(env);
   },
 };
 

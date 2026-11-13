@@ -36,7 +36,9 @@
     "MAIL_FROM": "Stephen Corporate Services - SCS Ltd <contact@send.stephencorporateservices-scs.com>",
     "MAIL_REPLY_TO": "contact@stephencorporateservices-scs.com",
     "NOTIFY_SALES": "sales@stephencorporateservices-scs.com",
-    "NOTIFY_CONTACT": "contact@stephencorporateservices-scs.com"
+    "NOTIFY_CONTACT": "contact@stephencorporateservices-scs.com",
+    // Client portal switch (docs/CLIENT_PORTAL_PLAN.md §6): off here; the deploy workflow turns it on for review builds only.
+    "PORTAL_ENABLED": "false"
   }
   // Secrets (never here): TURNSTILE_SECRET, RESEND_API_KEY, ADMIN_USER, ADMIN_PASSWORD.
 }

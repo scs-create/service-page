@@ -25,6 +25,7 @@ export interface Env {
   RESEND_API_KEY?: string;
   GITHUB_CLIENT_ID?: string; // CMS sign-in (GitHub OAuth App, owner checklist step 12)
   GITHUB_CLIENT_SECRET?: string;
+  PORTAL_ENABLED?: string; // "true" only on review builds (docs/CLIENT_PORTAL_PLAN.md §6)
   SHEET_WEBHOOK_URL?: string; // Google Apps Script web app that appends leads to the team's sheet (worker/sheet.ts)
   SHEET_WEBHOOK_SECRET?: string; // signs each row sent to it
   FILE_LINK_SECRET?: string; // signs the 15-minute file links in /admin/submissions
