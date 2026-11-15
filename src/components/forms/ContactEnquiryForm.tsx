@@ -22,7 +22,7 @@ export default function ContactEnquiryForm({ topics }: { topics: string[] }) {
     { name: "organisation", label: "Organisation", type: "text", autoComplete: "organization" },
     { name: "topic", label: "What can we help with?", type: "select", required: true, options: topics },
     { name: "message", label: "Your message", type: "textarea", required: true, rows: 5 },
-    { ...CONSENT_FIELD, label: "I agree that Stephen Corporate Services - SCS Ltd may use these details to reply to my enquiry, as described in the Privacy notice." },
+    { ...CONSENT_FIELD, label: "I agree that Stephen Corporate Services - SCS Ltd may use these details to reply to my enquiry, as described in the Privacy Policy." },
   ];
   return (
     <SiteForm

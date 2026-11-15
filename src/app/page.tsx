@@ -64,7 +64,6 @@ export default function Home() {
               <dl className="space-y-3 text-sm">
                 <div><dt className="text-muted">Company</dt><dd className="font-medium text-text">{SITE.titleName}</dd></div>
                 <div><dt className="text-muted">RC number</dt><dd className="tabular font-medium text-text">{SITE.rc} · registered company</dd></div>
-                <div><dt className="text-muted">Office</dt><dd className="font-medium text-text">SD20 Belham Estate, Karsana, FCT, Abuja</dd></div>
               </dl>
               <Link href="/verification" className="mt-4 inline-block text-sm font-medium text-primary hover:underline">Verify our registration →</Link>
             </aside>
@@ -74,7 +73,6 @@ export default function Home() {
             <summary className="flex min-h-12 cursor-pointer items-center px-4 text-sm font-medium text-text">Registered company · RC {SITE.rc}</summary>
             <div className="space-y-1 px-4 pb-4 text-sm text-muted">
               <p className="text-text">{SITE.titleName}</p>
-              <p>SD20 Belham Estate, Karsana, FCT, Abuja</p>
               <Link href="/verification" className="inline-block pt-1 font-medium text-primary hover:underline">Verify our registration →</Link>
             </div>
           </details>

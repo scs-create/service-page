@@ -127,7 +127,7 @@
     {
       "id": "data",
       "label": "Data protection",
-      "question": "Do you have a privacy notice and a clear record of the personal data you collect and why?",
+      "question": "Do you have a privacy policy and a clear record of the personal data you collect and why?",
       "serviceSlug": "data-protection-privacy-and-information-governance",
       "related": [
         "ai-governance-and-digital-transformation",
@@ -135,7 +135,7 @@
       ],
       "issue": "Collecting personal data without documented purposes and safeguards creates legal and reputational risk.",
       "action": "List the personal data you hold, why you hold it, who can access it and how long you keep it.",
-      "how": "Publish a clear privacy notice, limit access to what staff need, and write down how requests and incidents are handled.",
+      "how": "Publish a clear privacy policy, limit access to what staff need, and write down how requests and incidents are handled.",
       "help": "SCS builds data protection compliance programmes, privacy documentation and staff training."
     },
     {

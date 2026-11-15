@@ -1,7 +1,7 @@
 {
   "id": "CR-06",
   "status": "approved",
-  "whoFor": "Organisations that collect or use personal data and need to meet the Nigeria Data Protection Act 2023 (NDPA).",
+  "whoFor": "Organisations that collect or use personal data and need to meet the data protection law that applies to them.",
   "benefits": [
     {
       "title": "Know your position",
@@ -19,7 +19,7 @@
   "whatYouReceive": [
     "A data protection review of how personal data is collected and used",
     "A record of processing activities",
-    "Privacy notices and internal data protection policies",
+    "Privacy Policys and internal data protection policies",
     "A gap list with priorities, and support with any filings the rules require"
   ],
   "whatYouProvide": [

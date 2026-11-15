@@ -3,7 +3,6 @@ import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ExternalLinkCard from "@/components/ui/ExternalLinkCard";
-import ClientPlaceholder from "@/components/ui/ClientPlaceholder";
 import PostCard from "@/components/ui/PostCard";
 import TagList from "@/components/ui/TagList";
 import SiteForm from "@/components/sections/SiteForm";
@@ -61,7 +60,6 @@ export default function CorporateCollegePage() {
 
         <section className="mb-14 max-w-[640px]">
           <ExternalLinkCard label="Stephen Corporate Academy (SCA)" description={SITE.academyDescription} href={SITE.academyUrl} />
-          <p className="mt-2"><ClientPlaceholder text="[CLIENT TO CONFIRM: SCA description]" /></p>
         </section>
 
         <section className="border-t border-border pt-10">

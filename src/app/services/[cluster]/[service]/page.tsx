@@ -57,7 +57,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         breadcrumbs={[{ label: "Services", href: "/services" }, { label: s.clusterName, href: `/services/${s.cluster}` }, { label: s.name }]}
         title={s.name}
         intro={s.summary}
-        meta={`Service ID ${s.id} · Delivered in person in Abuja or remotely, wherever you are`}
+        meta={`Service ID ${s.id} · Delivered as requested, wherever you are`}
       />
 
       <div className="mx-auto grid max-w-[1280px] gap-14 px-4 py-12 md:px-6 md:py-20 lg:grid-cols-[minmax(0,1fr)_340px] lg:px-8">

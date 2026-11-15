@@ -71,7 +71,6 @@ export default async function TopicPage({ params }: { params: Promise<Params> })
                     <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
                       {s.title}<span aria-hidden="true"> ↗</span><span className="sr-only"> (opens in new tab)</span>
                     </a>
-                    <span className="text-sm text-muted"> · retrieved {date(TOPICS_REVIEWED)}</span>
                   </li>
                 ))}
               </ul>

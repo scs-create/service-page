@@ -33,7 +33,7 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       NEXT_PUBLIC_SITE_ENV: ${{ vars.SITE_LIVE == 'true' && 'production' || 'preview' }}
-      NEXT_PUBLIC_SHOW_CLIENT_PLACEHOLDERS: ${{ vars.SITE_LIVE == 'true' && '' || 'true' }}
+      NEXT_PUBLIC_SHOW_CLIENT_PLACEHOLDERS: "" # owner notes are no longer shown on review builds (CEO, 15 November 2026)
       NEXT_PUBLIC_ENABLE_PORTAL_PROTOTYPE: ${{ vars.SITE_LIVE == 'true' && '' || 'true' }}
       # Turnstile site key "SCS forms" (public; owner checklist step 6). A repository variable can override it.
       NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY || '0x4AAAAAAFyc6LyJDNgcCfFV' }}

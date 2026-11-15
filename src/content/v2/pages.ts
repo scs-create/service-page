@@ -7,12 +7,12 @@ export const HOME_HERO = {
   eyebrow: "Corporate services and business support for organisations worldwide",
   title: "One accountable partner for setting up, running and growing your organisation.",
   lead: "Company formation, compliance and filings, company secretarial work, documentation and growth projects. Every engagement is scoped in writing and reviewed by our management team before delivery.",
-  note: "30 minutes, by video. We respond within 24 hours.",
+  note: "We respond within 24 hours.",
 };
 
 // Proof figures with their approved definitions and no "as at" dates (owner decision 2).
 export const FIGURES = [
-  { value: "3,000+", label: "Business registrations guided through the CAC by our founding team" },
+  { value: "3,000+", label: "Business formations guided through the company registry by our founding team" },
   { value: "1,800+", label: "Agreements processed for clients" },
   { value: "1,200+", label: "Client and administrative engagements" },
   { value: "10+", label: "Sectors actively served" },

@@ -27,9 +27,9 @@ export default function RemoteOperationsPage() {
     <>
       <PageHero
         breadcrumbs={[{ label: "Partnership", href: "/partnership" }, { label: "Remote operations" }]}
-        eyebrow="For international firms"
-        title="A remote operations partner for your firm."
-        intro="The SCS Partnership model, agreed with your firm: a dedicated team in Abuja for administrative and back-office work, on West Africa Time (UTC+1), which overlaps with the UK and European working day and with the North American morning."
+        eyebrow="For local and international organisations"
+        title="A remote operations partner for your organisation."
+        intro="The SCS Partnership model, agreed with your organisation: a dedicated team for administrative and back-office work, on working hours agreed to overlap with yours."
       >
         <Link href={PARTNERSHIP_CTA} data-track="partnership_cta" className="inline-flex min-h-12 items-center rounded-md bg-primary px-6 font-medium text-white hover:bg-secondary">
           Start a partnership conversation

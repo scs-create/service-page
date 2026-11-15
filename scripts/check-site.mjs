@@ -30,8 +30,7 @@ export const BANNED = [
 // The only allowed uses: the tagline (02-DECISIONS.md §2.11) and a real client's registered name.
 const BANNED_ALLOW = [
   "Elevate Your Company, Go Global.", "Light Bearers Education & Empowerment Foundation",
-  // The house track-record line, word for word (SCS Knowledge Register), and the registry's own portal name.
-  "Business registrations guided through the CAC by our founding team", "business registrations guided through the CAC by our founding team",
+  // The registry's own name for its portal.
   "Official Company Registration Portal",
 ];
 // Final legal pages keep their v1 wording (owner ruling); the word check does not apply to them.

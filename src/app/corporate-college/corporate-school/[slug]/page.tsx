@@ -99,7 +99,6 @@ export default async function CorporateSchoolPostPage({ params }: { params: Prom
                     <a href={src.url} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
                       {src.title}<span aria-hidden="true"> ↗</span><span className="sr-only"> (opens in new tab)</span>
                     </a>
-                    <span className="text-muted"> · retrieved {fmt(src.retrieved)}</span>
                   </li>
                 ))}
               </ul>

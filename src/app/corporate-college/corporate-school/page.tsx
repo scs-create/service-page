@@ -19,7 +19,8 @@ export default function CorporateSchoolIndexPage() {
       <PageHero breadcrumbs={[{ label: "Corporate College", href: "/corporate-college" }, { label: "Corporate School" }]} eyebrow="Insights" title="Corporate School" intro="Practical guides, dated and sourced. Each one explains common practice in plain language and links to the official source where a rule applies." />
       <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-8 py-12">
         <nav aria-labelledby="topics-title" className="mb-12">
-          <h2 id="topics-title" className="font-sans text-sm font-semibold uppercase tracking-wider text-primary">Browse by topic</h2>
+          <h2 id="topics-title" className="font-sans text-sm font-semibold uppercase tracking-wider text-primary">Topic pages</h2>
+          <p className="mt-1 text-sm text-muted">Each topic has its own page: the essentials in brief, with the related guides and services. All guides are listed below.</p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {TOPICS.map((t) => (
               <li key={t.slug}>

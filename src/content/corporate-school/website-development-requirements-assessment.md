@@ -178,7 +178,7 @@ Depending on the organisation, a website may require:
 | Frequently Asked Questions | Answer common customer questions. |
 | Contact Us | Provide reliable contact and enquiry channels. |
 | Careers | Publish vacancies and recruitment information. |
-| Privacy Notice | Explain relevant personal data processing practices. |
+| Privacy Policy | Explain relevant personal data processing practices. |
 | Terms and Conditions | Set out applicable terms for using the website or its services. |
 
 Not every business needs every page. A small consultancy may require only a focused set of pages, while an online retailer may need product categories, individual product pages, a cart, checkout, and customer account functions.
@@ -409,7 +409,7 @@ Identify external providers that may receive or process information through anal
 
 For businesses operating in Nigeria, requirements should be assessed against the applicable provisions of the Nigeria Data Protection Act 2023 and relevant regulatory guidance. The [Nigeria Data Protection Commission's official resources](https://ndpc.gov.ng/resources/) provide a starting point for reviewing the applicable framework.
 
-The specific requirements will depend on the website's purpose, the information involved, and the organisation's circumstances. A privacy notice alone does not establish compliance.
+The specific requirements will depend on the website's purpose, the information involved, and the organisation's circumstances. A privacy policy alone does not establish compliance.
 
 **Deliverable:** A documented list of applicable security, privacy, access-control, backup, and data-handling requirements.
 
@@ -619,7 +619,7 @@ A requirements assessment reveals that the business actually needs to:
 - Transfer enquiries into its CRM.
 - Track website activity and lead conversion.
 
-The assessment also identifies the need for a privacy notice, mobile usability, a manageable content system, and an ongoing maintenance arrangement.
+The assessment also identifies the need for a privacy policy, mobile usability, a manageable content system, and an ongoing maintenance arrangement.
 
 The project is then divided into two stages.
 

@@ -6,6 +6,8 @@
   "main": "worker/index.ts",
   "compatibility_date": "2026-10-19",
   "workers_dev": true,
+  // Variables added in the Cloudflare dashboard (for example ADMIN_USER) are kept on deploy, not removed.
+  "keep_vars": true,
   "preview_urls": true,
   "assets": {
     "directory": "./out",
@@ -42,7 +44,7 @@
     // SCS Concierge (worker/concierge.ts): the monthly spending limit in US dollars, and the model. The chatbot is
     // off until the ANTHROPIC_API_KEY secret is set.
     "CONCIERGE_MONTHLY_LIMIT_USD": "10",
-    "CONCIERGE_MODEL": "claude-opus-5-5"
+    "CONCIERGE_MODEL": "claude-haiku-5-5"
   }
   // Secrets (never here): TURNSTILE_SECRET, RESEND_API_KEY, ADMIN_USER, ADMIN_PASSWORD.
 }

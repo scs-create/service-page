@@ -63,7 +63,7 @@ export const TOPICS: Topic[] = [
     intro: "Meeting the Nigeria Data Protection Act 2023 (NDPA) and the Nigeria Data Protection Commission's (NDPC) requirements: knowing what personal data you hold, why, and how it is protected.",
     points: [
       "A record of the personal data you collect and use",
-      "Privacy notices and internal data protection policies",
+      "Privacy Policys and internal data protection policies",
       "Handling requests from the people whose data you hold",
       "Any filings the NDPC requires of your organisation, confirmed with the NDPC",
     ],

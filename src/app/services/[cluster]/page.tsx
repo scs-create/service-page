@@ -42,6 +42,13 @@ export default async function ClusterPage({ params }: { params: Promise<Params> 
           <section aria-labelledby="covers">
             <h2 id="covers" className="type-h2 mb-4 text-text">What this covers</h2>
             <p className="max-w-[65ch] text-text">{COPY[c.slug]?.covers}</p>
+            {c.slug === "customer-care" && (
+              <p className="mt-4 max-w-[65ch] text-text">
+                Want a team to run it for you? See{" "}
+                <Link href="/services/hr-and-operations/remote-operations-support" className="font-medium text-primary hover:underline">Remote operations support for local and international organisations</Link>{" "}
+                and the <Link href="/partnership/remote-operations" className="font-medium text-primary hover:underline">remote operations partnership</Link>.
+              </p>
+            )}
           </section>
 
           {popular.length > 0 && (

@@ -7,7 +7,7 @@ import { PH } from "@/lib/placeholders";
 
 export const metadata: Metadata = {
   title: "Industries",
-  description: `Sector needs and the agencies to review, in ${INDUSTRIES.length} groups: ${INDUSTRIES.map((i) => i.name).join(", ")}.`,
+  description: `Sector needs and the kinds of authority to review, in ${INDUSTRIES.length} groups: ${INDUSTRIES.map((i) => i.name).join(", ")}.`,
   alternates: { canonical: "/industries" },
 };
 

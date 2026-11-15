@@ -44,7 +44,7 @@ const STANDARDS = [
     id: "data",
     title: "Data protection",
     points: [
-      "We handle personal data in line with the Nigeria Data Protection Act 2023 (NDPA) and our Privacy notice.",
+      "We handle personal data in line with the data protection law that applies to us and our Privacy Policy.",
       "Access to client files is limited to the people working on the engagement.",
       "At the end of an engagement, files are handed over and access is removed.",
     ],

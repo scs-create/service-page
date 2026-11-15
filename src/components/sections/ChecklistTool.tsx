@@ -1,5 +1,6 @@
 "use client";
 
+import { authorityTypes } from "@/lib/authorities";
 import { useState } from "react";
 import SiteForm from "@/components/sections/SiteForm";
 import { CONSENT_FIELD, type FormField } from "@/lib/formSchema";
@@ -20,7 +21,7 @@ const leadFields: FormField[] = [
   CONSENT_FIELD,
 ];
 
-// Compliance Starter Checklist: pick business type + sector → checklist + agencies to review.
+// Compliance Starter Checklist: pick business type + sector → checklist + the kinds of authority to review.
 // "Download PDF" uses the browser's Save-as-PDF (print stylesheet) — no extra library, no data leaves the device.
 export default function ChecklistTool({ types, sectors, regulatorNames, disclaimer }: Props) {
   const [typeId, setTypeId] = useState("");
@@ -59,13 +60,19 @@ export default function ChecklistTool({ types, sectors, regulatorNames, disclaim
                 <li key={i.text}>
                   <label className="flex items-start gap-3 text-text">
                     <input type="checkbox" className="mt-1 h-5 w-5 shrink-0" />
-                    <span>{i.text} <span className="text-sm text-muted">({i.regulators.join(", ")})</span></span>
+                    <span>{i.text} <span className="text-sm text-muted">({authorityTypes(i.regulators).join(", ")})</span></span>
                   </label>
                 </li>
               ))}
             </ul>
-            <h3 className="mt-6 text-lg font-semibold text-secondary">Agencies to review</h3>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">{codes.map((c) => <li key={c}>{regulatorNames[c] ?? c}</li>)}</ul>
+            <h3 className="mt-6 text-lg font-semibold text-secondary">Authorities to review</h3>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">{authorityTypes(codes).map((a) => <li key={a}>{a}</li>)}</ul>
+            <p className="mt-2 text-sm text-muted">The names differ from country to country. We confirm which apply where you operate.</p>
+            <details className="no-print mt-3 text-sm text-muted">
+              <summary className="cursor-pointer font-medium text-primary">Operating in Nigeria?</summary>
+              <ul className="mt-2 list-disc space-y-1 pl-5">{codes.map((c) => <li key={c}>{regulatorNames[c] ?? c}</li>)}</ul>
+              <p className="mt-2"><a href="/nigeria" className="font-medium text-primary hover:underline">More for Nigerian companies →</a></p>
+            </details>
             <p className="mt-6 text-xs text-muted">{disclaimer}</p>
           </div>
           <div className="no-print mt-5">

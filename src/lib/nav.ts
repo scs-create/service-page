@@ -40,9 +40,9 @@ export const COMPANY_LINKS: NavLink[] = [
 ];
 
 export const POLICY_LINKS: NavLink[] = [
-  { href: "/privacy", label: "Privacy notice" },
-  { href: "/cookies", label: "Cookie notice" },
-  { href: "/terms", label: "Website terms" },
+  { href: "/privacy", label: "Privacy Policy" },
+  { href: "/cookies", label: "Cookie Policy" },
+  { href: "/terms", label: "Terms of Service" },
   { href: "/accessibility", label: "Accessibility statement" },
   { href: "/search", label: "Search" },
 ];

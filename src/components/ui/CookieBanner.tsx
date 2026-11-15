@@ -64,7 +64,7 @@ export default function CookieBanner() {
               With your permission, we use analytics cookies to see how visitors use this site, so we can improve it. They stay off unless
               you accept, and you can change your mind at any time with &ldquo;Cookie settings&rdquo; in the footer.
               {signal && " Your browser is sending a privacy signal, so analytics is off unless you choose to allow it."} See our{" "}
-              <Link href="/privacy" prefetch={false} className={LINK}>Privacy Notice</Link> and{" "}
+              <Link href="/privacy" prefetch={false} className={LINK}>Privacy Policy</Link> and{" "}
               <Link href="/cookies" prefetch={false} className={LINK}>Cookie Policy</Link>.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">

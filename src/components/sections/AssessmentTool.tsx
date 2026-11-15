@@ -148,7 +148,6 @@ export default function AssessmentTool({ assessment, sectors, sectorNotes, servi
           <div className="mt-8 rounded-md bg-surface p-5 text-sm">
             <h3 className="font-semibold text-secondary">For {sector} businesses</h3>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">{note.needs.map((n) => <li key={n}>{n}</li>)}</ul>
-            <p className="mt-2 text-muted"><span className="font-medium text-text">Agencies to review:</span> {note.regulators.join("; ")}.</p>
           </div>
         )}
         <p className="mt-6 text-xs text-muted">This assessment is a general guide, not legal, tax or financial advice. It reflects only the answers you gave.</p>

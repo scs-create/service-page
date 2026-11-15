@@ -9,7 +9,7 @@ import { SITE, MAPS_URL, EMAIL_ROUTING } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Contact ${SITE.titleName} in Abuja, Nigeria. Book a Discovery Call, send an enquiry, call or WhatsApp ${SITE.phone} or email ${SITE.email}. ${SITE.responsePromise}`,
+  description: `Contact ${SITE.titleName}. Book a Discovery Call, send an enquiry, call or WhatsApp ${SITE.phone} or email ${SITE.email}. ${SITE.responsePromise}`,
   alternates: { canonical: "/contact" },
 };
 

@@ -50,4 +50,5 @@
 /services/hr-and-operations/customer-service-outsourcing /services/customer-care/customer-service-outsourcing 301
 /services/marketing-and-communications/customer-loyalty-programmes /services/customer-care/customer-loyalty-programmes 301
 /corporate-college/corporate-school/topics/company-registration /corporate-college/corporate-school/topics/company-formation 301
+/services/hr-and-operations/remote-operations-support-for-international-firms /services/hr-and-operations/remote-operations-support 301
 /academy/* /corporate-college/:splat 301

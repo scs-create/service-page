@@ -1,6 +1,6 @@
 {
  "slug": "privacy",
- "title": "Privacy Notice",
+ "title": "Privacy Policy",
  "effective": "3 December 2025",
  "intro": [],
  "sections": [
@@ -15,7 +15,7 @@
     },
     {
      "type": "p",
-     "text": "This Privacy Notice explains what personal data we collect, why we use it, when we share it, how long we retain it, and how you can exercise your data protection rights."
+     "text": "This Privacy Policy explains what personal data we collect, why we use it, when we share it, how long we retain it, and how you can exercise your data protection rights."
     },
     {
      "type": "p",
@@ -411,7 +411,7 @@
    "blocks": [
     {
      "type": "p",
-     "text": "For questions about this Privacy Notice, requests concerning your personal data, or complaints about our handling of personal data, contact us through the following channels:"
+     "text": "For questions about this Privacy Policy, requests concerning your personal data, or complaints about our handling of personal data, contact us through the following channels:"
     },
     {
      "type": "table",
@@ -459,7 +459,7 @@
    "blocks": [
     {
      "type": "p",
-     "text": "We may update this Privacy Notice when our business activities, data processing practices, or applicable legal requirements change."
+     "text": "We may update this Privacy Policy when our business activities, data processing practices, or applicable legal requirements change."
     },
     {
      "type": "p",

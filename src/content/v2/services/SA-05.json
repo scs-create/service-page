@@ -1,7 +1,7 @@
 {
   "id": "SA-05",
   "status": "approved",
-  "whoFor": "Businesses planning to sell in a new region, city or country, including foreign businesses entering Nigeria.",
+  "whoFor": "Businesses planning to sell in a new region, city or country, including businesses entering a country for the first time.",
   "benefits": [
     {
       "title": "Fewer surprises",
@@ -13,7 +13,7 @@
     },
     {
       "title": "Local coordination",
-      "text": "One team that can also carry out the Nigerian set-up steps when you are ready."
+      "text": "One team that can also coordinate the set-up steps when you are ready."
     }
   ],
   "whatYouReceive": [

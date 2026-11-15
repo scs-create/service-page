@@ -1,3 +1,4 @@
+import { authorityTypes } from "@/lib/authorities";
 import type { Metadata } from "next";
 import PageHero from "@/components/ui/PageHero";
 import SiteForm from "@/components/sections/SiteForm";
@@ -27,7 +28,11 @@ export default function CalendarPage() {
             <li key={a.label} className="rounded-md border border-border border-l-4 border-l-accent bg-bg p-5">
               <h2 className="text-lg font-semibold text-text">{a.label}</h2>
               <p className="mt-1 text-sm text-muted">{a.note}</p>
-              <p className="mt-2 text-sm text-muted"><span className="font-medium text-secondary">Agencies:</span> {a.regulators.map(regulatorName).join("; ")}</p>
+              <p className="mt-2 text-sm text-muted"><span className="font-medium text-secondary">Authorities:</span> {authorityTypes(a.regulators).join("; ")}</p>
+              <details className="mt-1 text-sm text-muted">
+                <summary className="cursor-pointer text-primary">In Nigeria</summary>
+                <p className="mt-1">{a.regulators.map(regulatorName).join("; ")}</p>
+              </details>
             </li>
           ))}
           <li className="text-sm text-muted">{calendar.disclaimer}</li>

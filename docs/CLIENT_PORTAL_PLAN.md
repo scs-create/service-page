@@ -46,8 +46,9 @@ engagement needs the client to have them back.
 - **Staff** manage logins and items at `/admin/portal`, behind the same gate as the rest of `/admin` (Cloudflare
   Access once it is set up; the password gate until then). Changes there are accepted only from this site's own
   pages.
-- **Who creates and removes logins:** to be named by the owners (question 1 below). Until then, anyone who can open
-  `/admin` can. Removing a login ends that client's sessions at once.
+- **Who creates and removes logins:** the Admin and staff (CEO, 15 November 2026), which is everyone on the
+  `/admin` access list. Each creation and removal is recorded in the audit trail with the member of staff's sign-in
+  once Cloudflare Access is on. Removing a login ends that client's sessions at once.
 - Portal pages are `noindex`, are left out of the sitemap, and are never cached.
 - No analytics events carry portal data. The portal sends nothing to PostHog beyond the ordinary page view, and only
   with the visitor's consent, as on the rest of the site.
@@ -93,7 +94,7 @@ SCS Ltd is not a law firm. Matters handled by SCS Attorneys & Solicitors do not 
 
 ## 7. Open questions for the owners
 
-1. Who creates and removes logins? (The instruction left the name blank.)
+1. Answered: the Admin and staff create and remove logins.
 2. Is 24 months right for the audit trail?
 3. Approve a portal paragraph for the Privacy Notice. It changes a legal page, so the Founder must word or approve it.
 4. Who carries out the impact assessment before real data is loaded?

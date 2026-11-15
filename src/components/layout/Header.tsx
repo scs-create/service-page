@@ -14,7 +14,11 @@ import type { NavCluster } from "@/lib/navClusters";
 // mega-menu of the 7 clusters (3 services each). Below 1100px a Menu button opens a full-height panel.
 export default function Header({ clusters }: { clusters: NavCluster[] }) {
   const pathname = usePathname();
-  const [megaOpen, setMegaOpen] = useState(false);
+  // The Services menu opens on hover and stays open once clicked (pinned) until it is clicked again, Escape is
+  // pressed or the visitor clicks elsewhere. Keyboard and touch use the click.
+  const [megaPinned, setMegaOpen] = useState(false);
+  const [megaHover, setMegaHover] = useState(false);
+  const megaOpen = megaPinned || megaHover;
   const [menuOpen, setMenuOpen] = useState(false);
   const megaRef = useRef<HTMLDivElement>(null);
   const megaButtonRef = useRef<HTMLButtonElement>(null);
@@ -26,6 +30,7 @@ export default function Header({ clusters }: { clusters: NavCluster[] }) {
   if (pathname !== lastPath) {
     setLastPath(pathname);
     setMegaOpen(false);
+    setMegaHover(false);
     setMenuOpen(false);
   }
 
@@ -36,6 +41,7 @@ export default function Header({ clusters }: { clusters: NavCluster[] }) {
     // Escape closes whichever menu is open and returns focus to the button that opened it.
     const onEscape = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
+      setMegaHover(false);
       setMegaOpen((open) => {
         if (open) megaButtonRef.current?.focus();
         return false;
@@ -117,7 +123,7 @@ export default function Header({ clusters }: { clusters: NavCluster[] }) {
         <nav aria-label="Main" className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-8">
           {PRIMARY_NAV.map((item) =>
             item.href === "/services" ? (
-              <div key={item.href} className="relative" ref={megaRef}>
+              <div key={item.href} className="relative" ref={megaRef} onMouseEnter={() => setMegaHover(true)} onMouseLeave={() => setMegaHover(false)}>
                 <button
                   ref={megaButtonRef}
                   type="button"
@@ -132,7 +138,7 @@ export default function Header({ clusters }: { clusters: NavCluster[] }) {
                 {megaOpen && (
                   <div
                     id="services-menu"
-                    className="absolute left-0 top-full mt-1 grid w-[880px] grid-cols-4 gap-x-6 gap-y-5 rounded-sm border border-border border-t-4 border-t-accent bg-bg p-6 shadow-[var(--shadow-menu)]"
+                    className="absolute left-0 top-full grid w-[880px] grid-cols-4 gap-x-6 gap-y-5 rounded-sm border border-border border-t-4 border-t-accent bg-bg p-6 shadow-[var(--shadow-menu)]"
                   >
                     {clusters.map((c) => (
                       <div key={c.slug}>

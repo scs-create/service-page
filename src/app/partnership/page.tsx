@@ -92,12 +92,11 @@ export default function PartnershipPage() {
       <section aria-labelledby="remote-title" className="border-t border-border">
         <div className="mx-auto grid max-w-[1280px] gap-12 px-4 py-12 md:px-6 md:py-20 lg:grid-cols-2 lg:px-8">
           <div>
-            <p className="type-eyebrow mb-3 text-primary">For international firms</p>
-            <h2 id="remote-title" className={H2}>A remote operations partner for your firm.</h2>
+            <p className="type-eyebrow mb-3 text-primary">For local and international organisations</p>
+            <h2 id="remote-title" className={H2}>A remote operations partner for your organisation.</h2>
             <Rule />
             <p className="max-w-[56ch] text-muted">
-              The same partnership model, agreed with your firm. We work on West Africa Time (UTC+1), which overlaps with the UK and European working day and
-              with the North American morning.
+              The same partnership model, agreed with your organisation, on working hours agreed to overlap with yours.
             </p>
             <Link href="/partnership/remote-operations" className="mt-5 inline-block font-medium text-primary hover:underline">Remote operations partnership →</Link>
           </div>
