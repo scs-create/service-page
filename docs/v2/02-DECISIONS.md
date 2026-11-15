@@ -88,3 +88,8 @@ Of the 22 items in the strategy doc's legal-rule table, **only items 20 and 22 a
 | 5. Policy effective date | "Keep 3 December 2025" | Unchanged |
 | 6. Email sender `contact@send.stephencorporateservices-scs.com`, replies to `contact@stephencorporateservices-scs.com` | "Sender OK" | Kept |
 | 7. Patch the live (v1) site's Next.js version now | "Not yet" | `main` is not changed |
+
+## 7. Go-live instruction (16 November 2026, in the build chat)
+
+The CEO, Chidalu Kelvin Chinedum, wrote "make the site live instead of keeping it in review". This is recorded as the
+approval for cutover. The cutover follows `docs/DEPLOYMENT.md` §4 and waits only for the owner's dashboard steps.

@@ -154,11 +154,9 @@ export async function handleConcierge(request: Request, env: Env, pathname: stri
   } catch (error) {
     // Typed SDK errors: a wrong key or bad request is logged by status only; the visitor always gets a way forward.
     const status = error instanceof Anthropic.APIError ? error.status : 0;
-    // The API's error type (for example authentication_error or invalid_request_error) and a short message: no key,
-    // no visitor text.
+    // The API's status and error type only (for example 401 authentication_error): no key, no message, no visitor text.
     const kind = error instanceof Anthropic.APIError ? String((error.error as { error?: { type?: string } } | undefined)?.error?.type ?? "api_error") : error instanceof Error ? error.name : "error";
-    const note = error instanceof Error ? error.message.slice(0, 160) : "";
     console.log(JSON.stringify({ event: "concierge_error", status, kind }));
-    return json(200, { ok: true, reply: HANDOVER_TEXT.unavailable, handover: HANDOVER(env), detail: `${status} ${kind}: ${note}` });
+    return json(200, { ok: true, reply: HANDOVER_TEXT.unavailable, handover: HANDOVER(env), detail: `${status} ${kind}` });
   }
 }
