@@ -21,15 +21,18 @@ function nextStep(form: FormName, requestType?: string): string {
   return requestType === "newsletter" ? "take_assessment" : "book_call";
 }
 
-async function verifyTurnstile(env: Env, token: string | undefined, ip: string, fetcher: typeof fetch): Promise<boolean> {
-  if (!token) return false;
+// Returns the outcome with Cloudflare's own error codes (for example "invalid-input-secret" when the Worker's
+// TURNSTILE_SECRET is not the secret key of the widget whose site key the pages use). Codes only: never the secret
+// or the token.
+async function verifyTurnstile(env: Env, token: string | undefined, ip: string, fetcher: typeof fetch): Promise<{ ok: boolean; codes: string[] }> {
+  if (!token) return { ok: false, codes: ["missing-input-response"] };
   const res = await fetcher("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ secret: env.TURNSTILE_SECRET, response: token, remoteip: ip }),
   });
-  const data = (await res.json().catch(() => ({}))) as { success?: boolean };
-  return data.success === true;
+  const data = (await res.json().catch(() => ({}))) as { success?: boolean; "error-codes"?: string[] };
+  return { ok: data.success === true, codes: data["error-codes"] ?? [] };
 }
 
 type Parsed = { fields: Record<string, string>; files: { field: string; file: File }[] };
@@ -77,8 +80,14 @@ export async function handleForm(request: Request, env: Env, formParam: string, 
 
   // 3. Turnstile, server-side.
   const ip = request.headers.get("cf-connecting-ip") ?? "";
-  if (!(await verifyTurnstile(env, parsed.fields[TURNSTILE_FIELD], ip, fetcher))) {
-    return fail(400, "turnstile", "Please complete the security check and send the form again.");
+  const check = await verifyTurnstile(env, parsed.fields[TURNSTILE_FIELD], ip, fetcher);
+  if (!check.ok) {
+    console.log(JSON.stringify({ event: "turnstile_failed", codes: check.codes }));
+    // A wrong or missing secret is a set-up fault on our side, not something the visitor can fix by trying again.
+    if (check.codes.some((c) => c === "invalid-input-secret" || c === "missing-input-secret")) {
+      return fail(503, "not_configured", `Forms are not available right now. ${TRY_AGAIN}`, { detail: check.codes });
+    }
+    return fail(400, "turnstile", "Please complete the security check and send the form again.", { detail: check.codes });
   }
 
   // 4. Rate limit: about 5 submissions a minute per address and form.

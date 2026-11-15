@@ -30,7 +30,7 @@
   ],
   "doesNotInclude": [
     "A promise of when the company registry will process a filing, or of its decision",
-    "Tax returns, which sit under Tax registration and compliance",
+    "Tax returns, which sit under Tax filing and compliance",
     "Audited accounts, which come from your accountant or auditor"
   ]
 }

@@ -51,4 +51,5 @@
 /services/marketing-and-communications/customer-loyalty-programmes /services/customer-care/customer-loyalty-programmes 301
 /corporate-college/corporate-school/topics/company-registration /corporate-college/corporate-school/topics/company-formation 301
 /services/hr-and-operations/remote-operations-support-for-international-firms /services/hr-and-operations/remote-operations-support 301
+/services/compliance-and-regulatory/tax-registration-and-compliance /services/compliance-and-regulatory/tax-filing-and-compliance 301
 /academy/* /corporate-college/:splat 301

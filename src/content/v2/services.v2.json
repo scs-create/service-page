@@ -451,10 +451,10 @@
     {
       "id": "CR-03",
       "catalogueIds": [],
-      "name": "Tax registration and compliance",
+      "name": "Tax filing and compliance",
       "cluster": "compliance-and-regulatory",
-      "slug": "tax-registration-and-compliance",
-      "path": "/services/compliance-and-regulatory/tax-registration-and-compliance",
+      "slug": "tax-filing-and-compliance",
+      "path": "/services/compliance-and-regulatory/tax-filing-and-compliance",
       "summary": "Tax ID registration and recurring VAT, payroll tax and withholding tax administration with the tax authority.",
       "v1Category": "tax-accounting-and-financial-business-support",
       "benefits": [],

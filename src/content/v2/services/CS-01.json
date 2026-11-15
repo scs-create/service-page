@@ -30,7 +30,7 @@
   ],
   "doesNotInclude": [
     "A promise of when the company registry will process the application, or of its decision",
-    "Tax registration, which sits under Tax registration and compliance",
+    "Tax registration, which sits under Tax filing and compliance",
     "Licences and permits for regulated activities"
   ]
 }
