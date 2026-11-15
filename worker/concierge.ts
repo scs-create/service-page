@@ -149,12 +149,16 @@ export async function handleConcierge(request: Request, env: Env, pathname: stri
     ).bind(month, costMicroUsd(model, out.usage)).run();
     // The model's own answer is checked the same way as the question: fee or legal wording never reaches the visitor.
     const leak = out.refused || !out.text ? "unavailable" : handoverReason(out.text) === "legal" ? "legal" : null;
-    if (leak) return json(200, { ok: true, reply: HANDOVER_TEXT[leak], handover: HANDOVER(env) });
+    if (leak) return json(200, { ok: true, reply: HANDOVER_TEXT[leak], handover: HANDOVER(env), detail: out.refused ? "refused" : !out.text ? "empty" : "legal_wording" });
     return json(200, { ok: true, reply: out.text });
   } catch (error) {
     // Typed SDK errors: a wrong key or bad request is logged by status only; the visitor always gets a way forward.
     const status = error instanceof Anthropic.APIError ? error.status : 0;
-    console.log(JSON.stringify({ event: "concierge_error", status }));
-    return json(200, { ok: true, reply: HANDOVER_TEXT.unavailable, handover: HANDOVER(env) });
+    // The API's error type (for example authentication_error or invalid_request_error) and a short message: no key,
+    // no visitor text.
+    const kind = error instanceof Anthropic.APIError ? String((error.error as { error?: { type?: string } } | undefined)?.error?.type ?? "api_error") : error instanceof Error ? error.name : "error";
+    const note = error instanceof Error ? error.message.slice(0, 160) : "";
+    console.log(JSON.stringify({ event: "concierge_error", status, kind }));
+    return json(200, { ok: true, reply: HANDOVER_TEXT.unavailable, handover: HANDOVER(env), detail: `${status} ${kind}: ${note}` });
   }
 }
