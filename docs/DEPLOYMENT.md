@@ -54,7 +54,7 @@ type *Secret*):
 Until a secret is set, the part that needs it stays closed: forms answer "not available right now", and `/admin`
 shows "locked". Nothing breaks open.
 
-The Turnstile **site key** is public. It's written in the workflows (`0x4AAAAAAFyc6LyJDNgcCfFV`), and a repository
+The Turnstile **site key** is public. It's written in the workflows (`0x4AAAAAAF_LP7fpTxrkryIL`), and a repository
 variable `TURNSTILE_SITE_KEY` overrides it. The Turnstile widget's hostnames must include every address the forms run
 on: `stephencorporateservices-scs.com` and the `workers.dev` review address (Turnstile → SCS forms → Hostnames).
 
