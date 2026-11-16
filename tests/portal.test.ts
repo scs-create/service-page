@@ -152,6 +152,8 @@ test("portal: removing a login deletes its items, files, links and sessions at o
 test("portal: the switch is off in wrangler.jsonc and on only for review deploys; staff pages escape what they show", async () => {
   assert.match(fs.readFileSync("wrangler.jsonc", "utf8"), /"PORTAL_ENABLED": "false"/);
   assert.match(fs.readFileSync(".github/workflows/deploy.yml", "utf8"), /"\$NEXT_PUBLIC_SITE_ENV" != "production" \] && portal="--var PORTAL_ENABLED:true"/);
+  // GitHub expressions treat '' as false, so "cond && '' || 'true'" would always give 'true'.
+  assert.match(fs.readFileSync(".github/workflows/deploy.yml", "utf8"), /NEXT_PUBLIC_ENABLE_PORTAL_PROTOTYPE: \$\{\{ vars\.SITE_LIVE != 'true' && 'true' \|\| '' \}\}/);
   const t = makeEnv();
   const res = await handlePortalAdmin(form("clients", { organisation: "<script>alert(1)</script>", name: "A", email: "x@example.com", client_type: "founder" }), t.env, "/admin/portal/clients");
   const html = await (await handlePortalAdmin(new Request(`${ORIGIN}${res.headers.get("location")}`), t.env, res.headers.get("location")!)).text();

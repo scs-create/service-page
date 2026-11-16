@@ -34,7 +34,7 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       NEXT_PUBLIC_SITE_ENV: ${{ vars.SITE_LIVE == 'true' && 'production' || 'preview' }}
       NEXT_PUBLIC_SHOW_CLIENT_PLACEHOLDERS: "" # owner notes are no longer shown on review builds (CEO, 15 November 2026)
-      NEXT_PUBLIC_ENABLE_PORTAL_PROTOTYPE: ${{ vars.SITE_LIVE == 'true' && '' || 'true' }}
+      NEXT_PUBLIC_ENABLE_PORTAL_PROTOTYPE: ${{ vars.SITE_LIVE != 'true' && 'true' || '' }} # an empty string is falsy in GitHub expressions, so the condition is written this way round
       # Turnstile site key "service page version 2.1" (public; owner checklist step 6). A repository variable can override it.
       NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY || '0x4AAAAAAF_LP7fpTxrkryIL' }}
     steps:
