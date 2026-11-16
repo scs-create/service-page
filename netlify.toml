@@ -1,0 +1,5 @@
+# The site runs on Cloudflare Workers (docs/DEPLOYMENT.md). This file only tells Netlify to skip every build, so the
+# last v1 deploy stays as it is and remains the rollback target for seven days after cutover. Delete this file when
+# the Netlify site is deleted.
+[build]
+  ignore = "exit 0"
