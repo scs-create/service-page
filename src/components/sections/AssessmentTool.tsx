@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import NetlifyForm from "@/components/sections/NetlifyForm";
+import SiteForm from "@/components/sections/SiteForm";
 import { CONSENT_FIELD, type FormField } from "@/lib/formSchema";
 import { Answer, Assessment, scoreAssessment } from "@/lib/assessment";
 import { track } from "@/lib/track";
@@ -12,7 +12,7 @@ type Props = {
   assessment: Assessment;
   sectors: string[];
   sectorNotes: Record<string, SectorNote>;
-  serviceTitles: Record<string, string>;
+  serviceLinks: Record<string, { href: string; label: string }>; // keyed by the v1 category slugs in the assessment data
   partnershipNote: string;
 };
 
@@ -36,7 +36,7 @@ const leadFields: FormField[] = [
 const OPTION = "flex min-h-11 items-center gap-3 rounded-md border border-border px-3 text-text hover:border-primary has-[:checked]:border-primary has-[:checked]:bg-primary/5";
 
 // "Assess your Business": 3 profile questions + one scored question per area. Scoring is fixed rules, no AI.
-export default function AssessmentTool({ assessment, sectors, sectorNotes, serviceTitles, partnershipNote }: Props) {
+export default function AssessmentTool({ assessment, sectors, sectorNotes, serviceLinks, partnershipNote }: Props) {
   const [step, setStep] = useState(0);
   const [sector, setSector] = useState("");
   const [stage, setStage] = useState("");
@@ -68,7 +68,7 @@ export default function AssessmentTool({ assessment, sectors, sectorNotes, servi
     const ready = step === 0 ? !!sector : step === 1 ? !!stage : step === 2 ? !!size : scores[domain!.id] !== undefined;
     const title = step === 0 ? "Which sector is your business in?" : step === 1 ? "Where is your business right now?" : step === 2 ? "How big is your team?" : domain!.question;
     const next = () => {
-      if (step + 1 >= total) track("tool_completed", { tool_name: "assessment", result_band: scoreAssessment(assessment, stage, scores).band });
+      if (step + 1 >= total) track("tool_complete", { tool_name: "assessment", result_band: scoreAssessment(assessment, stage, scores).band });
       setStep(step + 1);
     };
     return (
@@ -133,9 +133,9 @@ export default function AssessmentTool({ assessment, sectors, sectorNotes, servi
                 <div><dt className="font-semibold text-secondary">How SCS can help</dt><dd className="text-muted">{d.help}</dd></div>
               </dl>
               <p className="mt-3 text-sm">
-                <Link href={`/services/${d.serviceSlug}`} className="font-medium text-primary hover:underline">{serviceTitles[d.serviceSlug] ?? "View service"} →</Link>
+                <Link href={serviceLinks[d.serviceSlug]?.href ?? "/services"} className="font-medium text-primary hover:underline">{serviceLinks[d.serviceSlug]?.label ?? "View service"} →</Link>
                 {d.related.length > 0 && (
-                  <span className="text-muted"> · Related: {d.related.map((r, i) => (<span key={r}>{i > 0 && ", "}<Link href={`/services/${r}`} className="text-primary hover:underline">{serviceTitles[r] ?? r}</Link></span>))}</span>
+                  <span className="text-muted"> · Related: {d.related.map((r, i) => (<span key={r}>{i > 0 && ", "}<Link href={serviceLinks[r]?.href ?? "/services"} className="text-primary hover:underline">{serviceLinks[r]?.label ?? r}</Link></span>))}</span>
                 )}
               </p>
             </article>
@@ -148,7 +148,6 @@ export default function AssessmentTool({ assessment, sectors, sectorNotes, servi
           <div className="mt-8 rounded-md bg-surface p-5 text-sm">
             <h3 className="font-semibold text-secondary">For {sector} businesses</h3>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">{note.needs.map((n) => <li key={n}>{n}</li>)}</ul>
-            <p className="mt-2 text-muted"><span className="font-medium text-text">Agencies to review:</span> {note.regulators.join("; ")}.</p>
           </div>
         )}
         <p className="mt-6 text-xs text-muted">This assessment is a general guide, not legal, tax or financial advice. It reflects only the answers you gave.</p>
@@ -163,8 +162,8 @@ export default function AssessmentTool({ assessment, sectors, sectorNotes, servi
       <section className="no-print mt-10 rounded-md border border-border border-t-4 border-t-accent bg-surface p-6">
         <h2 className="text-xl font-semibold text-text">Want us to walk you through your results?</h2>
         <p className="mt-2 mb-5 text-sm text-muted">If you send your details, SCS can see your answers and results, to prepare for the conversation and to improve our services. We contact you about this only if you tick the consent box.</p>
-        <NetlifyForm
-          formName="enquiry" requestType="business-assessment" sourcePage="/assess" fields={leadFields} submitLabel="Send my results to SCS"
+        <SiteForm
+          form="enquiry" requestType="business-assessment" sourcePage="/assess" fields={leadFields} submitLabel="Send my results to SCS"
           successTitle="Thank you." successMessage="Your results have reached our team. We will contact you about them directly."
           extraHidden={{ assessment_score: String(result.percent), assessment_band: result.band, assessment_gaps: result.gaps.map((g) => g.label).join("; "), assessment_answers: JSON.stringify({ sector, stage, size, scores }), sector, business_stage: stageLabel, team_size: size }}
         />

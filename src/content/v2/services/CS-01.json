@@ -1,0 +1,36 @@
+{
+  "id": "CS-01",
+  "status": "approved",
+  "whoFor": "Founders and investors, wherever they are based, forming a private company or registering a business name with the company registry.",
+  "benefits": [
+    {
+      "title": "The right structure",
+      "text": "Help choosing between a business name and a limited company before you file."
+    },
+    {
+      "title": "Complete, consistent filings",
+      "text": "Names, objects, directors and shareholders checked before submission."
+    },
+    {
+      "title": "One person to ask",
+      "text": "A named coordinator follows the application until the company registry responds."
+    }
+  ],
+  "whatYouReceive": [
+    "A structure recommendation for your plans",
+    "Name availability search and reservation",
+    "Preparation and submission of the application on the registry's portal",
+    "Your certificate and registration documents, with a list of the filings that come next"
+  ],
+  "whatYouProvide": [
+    "Proposed names, in order of preference",
+    "Identification and addresses for directors, shareholders or proprietors",
+    "The business activities and share structure you intend",
+    "Your written authority for SCS to file on your behalf"
+  ],
+  "doesNotInclude": [
+    "A promise of when the company registry will process the application, or of its decision",
+    "Tax registration, which sits under Tax filing and compliance",
+    "Licences and permits for regulated activities"
+  ]
+}

@@ -9,7 +9,7 @@
   },
   {
    "type": "p",
-   "text": "Welcome to Stephen Corporate Services Ltd! SCS provides corporate, compliance and business operations support to businesses and professionals: commercial documentation coordination, HR and workforce administration, sales operations, customer support operations, regulatory and compliance coordination, and intellectual-property filing coordination (the “Services”). The Services are operated by **Stephen Corporate Services Ltd** (“we”, “us” or “SCS”) and are subject to these Terms of Service (“Terms”)."
+   "text": "Welcome to Stephen Corporate Services - SCS Ltd! SCS provides corporate, compliance and business operations support to businesses and professionals: commercial documentation coordination, HR and workforce administration, sales operations, customer support operations, regulatory and compliance coordination, and intellectual-property filing coordination (the “Services”). The Services are operated by **Stephen Corporate Services - SCS Ltd** (“we”, “us” or “SCS”) and are subject to these Terms of Service (“Terms”)."
   },
   {
    "type": "table",
@@ -303,7 +303,7 @@
      "items": [
       "**22.1 Roles.** For personal data we handle only to provide your service, such as your customer, employee, applicant, supplier or contact records, you normally decide the purpose and act as controller, and we act as processor. We act as controller for our own business records, including client contacts, billing, fraud prevention, recruitment, our own staff, legal records and any marketing we independently decide to conduct. Actual roles depend on who determines the purpose and essential means of the processing, not on the label used.",
       "**22.2 Instructions and permitted use.** As processor, we process personal data only for the service purpose and on your documented instructions unless law requires otherwise. We will tell you if we reasonably believe an instruction breaches data-protection law, unless law prohibits that notice. We will not sell your personal data or use it to train a general-purpose artificial-intelligence model. Any new use, purpose or materially different technology must be assessed and agreed in writing first.",
-      "**22.3 Your responsibilities as controller.** You must identify and document a lawful basis for each purpose; give people a clear privacy notice when required; collect only data reasonably needed; ensure the data you give us was lawfully obtained; respond to data-subject requests; assess whether a privacy impact assessment is needed; and make required notifications or filings. Do not send us personal data that is unnecessary for the agreed service.",
+      "**22.3 Your responsibilities as controller.** You must identify and document a lawful basis for each purpose; give people a clear privacy policy when required; collect only data reasonably needed; ensure the data you give us was lawfully obtained; respond to data-subject requests; assess whether a privacy impact assessment is needed; and make required notifications or filings. Do not send us personal data that is unnecessary for the agreed service.",
       "**22.4 Confidentiality and personnel.** We ensure people authorised to handle personal data are bound by appropriate confidentiality obligations and receive role-relevant guidance. Access is limited to personnel who need it. You must likewise restrict access to SCS-provided credentials and personal data.",
       "**22.5 Security.** Each party must maintain security measures appropriate to the sensitivity and volume of the data, the risks to individuals and the nature of the processing. Depending on the service, safeguards should include unique user accounts, strong authentication, least-privilege access, secure transmission, encryption where appropriate, device and software updates, malware protection, secure backups, access logging, physical security for paper records, staff awareness and a documented response process. Neither party should claim a safeguard is in place unless it has been implemented.",
       "**22.6 Incidents.** A party that becomes aware of a suspected or confirmed incident affecting personal data handled under the service must notify the other without undue delay and provide the information reasonably available. We will help you, within the agreed scope, with containment, investigation and records. The controller remains responsible for deciding and making the regulatory and individual notifications the law requires, unless the parties agree otherwise in writing or the law places the duty directly on us. Each party must preserve relevant evidence and document the incident and corrective action.",
@@ -560,7 +560,7 @@
       ],
       [
        "Privacy requests",
-       "{{email_privacy}}. We monitor this inbox and update these details and our privacy notice whenever the operational contact changes"
+       "{{email_privacy}}. We monitor this inbox and update these details and our privacy policy whenever the operational contact changes"
       ]
      ]
     }

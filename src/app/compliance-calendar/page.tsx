@@ -1,6 +1,7 @@
+import { authorityTypes } from "@/lib/authorities";
 import type { Metadata } from "next";
 import PageHero from "@/components/ui/PageHero";
-import NetlifyForm from "@/components/sections/NetlifyForm";
+import SiteForm from "@/components/sections/SiteForm";
 import { CONSENT_FIELD, type FormField } from "@/lib/formSchema";
 import { calendar, regulatorName } from "@/content/loaders";
 
@@ -27,7 +28,11 @@ export default function CalendarPage() {
             <li key={a.label} className="rounded-md border border-border border-l-4 border-l-accent bg-bg p-5">
               <h2 className="text-lg font-semibold text-text">{a.label}</h2>
               <p className="mt-1 text-sm text-muted">{a.note}</p>
-              <p className="mt-2 text-sm text-muted"><span className="font-medium text-secondary">Agencies:</span> {a.regulators.map(regulatorName).join("; ")}</p>
+              <p className="mt-2 text-sm text-muted"><span className="font-medium text-secondary">Authorities:</span> {authorityTypes(a.regulators).join("; ")}</p>
+              <details className="mt-1 text-sm text-muted">
+                <summary className="cursor-pointer text-primary">In Nigeria</summary>
+                <p className="mt-1">{a.regulators.map(regulatorName).join("; ")}</p>
+              </details>
             </li>
           ))}
           <li className="text-sm text-muted">{calendar.disclaimer}</li>
@@ -35,7 +40,7 @@ export default function CalendarPage() {
         <section className="rounded-md border border-border border-t-4 border-t-accent bg-surface p-6 lg:sticky lg:top-28">
           <h2 className="text-xl font-semibold text-text">Get reminders</h2>
           <p className="mt-2 mb-5 text-sm text-muted">Join the list and we will let you know when reminders are available for your business type.</p>
-          <NetlifyForm formName="enquiry" requestType="compliance-reminders" sourcePage="/compliance-calendar" fields={fields} submitLabel="Join the reminder list" successTitle="You are on the list." successMessage="Thank you. We will be in touch when reminders are available." />
+          <SiteForm form="enquiry" requestType="compliance-reminders" sourcePage="/compliance-calendar" fields={fields} submitLabel="Join the reminder list" successTitle="You are on the list." successMessage="Thank you. We will be in touch when reminders are available." />
         </section>
       </div>
     </>

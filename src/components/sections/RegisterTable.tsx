@@ -20,7 +20,7 @@ export default function RegisterTable({ rows }: { rows: Row[] }) {
       </div>
       <div className="overflow-x-auto rounded-md border border-border bg-bg">
         <table className="w-full text-left text-sm">
-          <caption className="sr-only">Client names, sectors and CAC RC numbers</caption>
+          <caption className="sr-only">Client names, sectors and registration numbers</caption>
           <thead className="bg-secondary text-white">
             <tr>
               <th scope="col" className="px-4 py-3 font-semibold">Client</th>

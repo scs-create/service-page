@@ -218,7 +218,7 @@ A typical structure is:
 | 1 to 30 days overdue | Payment is slightly late. | Send a reminder and confirm the reason for delay. |
 | 31 to 60 days overdue | Collection risk is increasing. | Escalate follow-up and obtain a clear payment commitment. |
 | 61 to 90 days overdue | The balance requires closer attention. | Review the customer's payment history and consider formal escalation. |
-| More than 90 days overdue | The balance may present significant collection risk. | Assess recovery options, contractual remedies and appropriate legal advice. |
+| More than 90 days overdue | The balance may present significant collection risk. | Assess recovery options and contractual remedies, and seek specialist professional advice for your situation. |
 
 These categories are illustrative and should be adapted to the business's payment terms, industry and customer risk profile.
 
@@ -786,7 +786,7 @@ Businesses that use both are better equipped to identify problems early, manage 
 The following resources provide useful background on financial reporting, accounting records, business finance and management information:
 
 - **Financial Reporting Council of Nigeria:** Guidance and resources relating to financial reporting and applicable standards. [Financial Reporting Council of Nigeria](https://frcnigeria.gov.ng/)
-- **Corporate Affairs Commission:** Company registration, statutory filings and relevant corporate compliance resources. [Corporate Affairs Commission Nigeria](https://www.cac.gov.ng/)
+- **Corporate Affairs Commission:** Company formation, statutory filings and relevant corporate compliance resources. [Corporate Affairs Commission Nigeria](https://www.cac.gov.ng/)
 - **Nigeria Revenue Service (NRS):** The federal tax authority (formerly the Federal Inland Revenue Service). Confirm current tax administration arrangements and requirements directly with the NRS. [Nigeria Revenue Service](https://www.nrs.gov.ng/)
 - **International Federation of Accountants:** Professional resources on accounting, financial management and the role of accountants in supporting business decisions. [International Federation of Accountants](https://www.ifac.org/)
 - **U.S. Small Business Administration:** Practical guidance on financial management, cash flow and business planning. [U.S. Small Business Administration](https://www.sba.gov/business-guide/manage-your-business/manage-your-finances)

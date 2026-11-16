@@ -8,7 +8,7 @@ const DOMAIN = "stephencorporateservices-scs.com";
 //  sales    → consultations, assessments, training requests (all lead forms)
 //  info     → information, partnerships, complaints
 //  accounts → invoices and payments
-//  admin    → INTERNAL ONLY (Workspace admin, Netlify/CMS/analytics accounts). Never rendered on the site.
+//  admin    → INTERNAL ONLY (Workspace admin, hosting/CMS/analytics accounts). Never rendered on the site.
 export const EMAILS = {
   admin: `admin@${DOMAIN}`,
   contact: `contact@${DOMAIN}`,
@@ -28,14 +28,15 @@ export const EMAIL_ROUTING = [
 ] as const;
 
 export const SITE = {
-  name: "Stephen Corporate Services",
-  legalName: "Stephen Corporate Services Ltd",
+  // The full name everywhere, except where space makes it impossible (then shortName "SCS"): owner decision b.
+  name: "Stephen Corporate Services - SCS Ltd",
+  legalName: "Stephen Corporate Services - SCS Ltd",
   // Browser tab and search-result name (owner decision, 18 October 2026).
   titleName: "Stephen Corporate Services - SCS Ltd",
   shortName: "SCS",
   tagline: "Elevate Your Company, Go Global.",
   domain: DOMAIN,
-  // Netlify injects URL at build time; NEXT_PUBLIC_SITE_URL overrides it.
+  // NEXT_PUBLIC_SITE_URL overrides the canonical URL (for example on a preview build).
   url: process.env.NEXT_PUBLIC_SITE_URL ?? `https://${DOMAIN}`,
   email: EMAILS.contact,
   phone: "+234 812 813 8222", // calls and WhatsApp (owner decision, 18 October 2026; was +234 906 403 5713)
@@ -55,13 +56,22 @@ export const SITE = {
   facebook: "https://web.facebook.com/profile.php?id=61593570197715",
   x: "https://x.com/SCSaccount1",
   // Discovery Call on Cal.com (free). Every "Book" call to action opens it in a new tab.
-  // NEXT_PUBLIC_BOOKING_URL in Netlify overrides it; an empty value falls back to this default.
+  // NEXT_PUBLIC_BOOKING_URL overrides it at build time; an empty value falls back to this default.
   bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL || "https://cal.com/support-stephen-corporate-services-scs/30min",
   academyUrl: "https://stephencorporateservicesacademy.com",
+  // Owner wording (13 November 2026). Used wherever the academy is described.
+  academyDescription:
+    "Stephen Corporate Academy (SCA) is a versatile online academy delivering tech, digital, professional, business, entrepreneurial, and corporate education for anyone willing to grow. We equip learners of all backgrounds with practical, future-ready skills, and the discipline, resilience, intelligence, and intentionality required to create value, earn income, and design the kind of professional or corporate life they choose.",
   // CAC website only. The old deep link to the public-search portal returned 404, so visitors are given instructions instead.
   cacUrl: "https://www.cac.gov.ng",
   rc: "9041457", // SCS's own CAC registration number (confirmed by the client)
+  hours: "Monday to Friday, 8:00 am to 5:00 pm WAT (UTC+1)", // from the approved v2 footer design (docs/v2/design/Footer.dc.html)
+  responsePromise: "We respond within 24 hours.", // owner wording, word for word (docs/v2/02-DECISIONS.md)
 } as const;
+
+// Which build this is. Only the Cloudflare production deploy sets NEXT_PUBLIC_SITE_ENV=production; every other
+// build (local, CI, previews) is treated as a preview: noindex, robots disallow, placeholders allowed.
+export const IS_PRODUCTION = process.env.NEXT_PUBLIC_SITE_ENV === "production";
 
 export const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(SITE.address.full);

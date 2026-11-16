@@ -31,12 +31,12 @@ export function ProgrammesSection() {
   );
 }
 
-// "Partnership (formerly Retainership)" and the Quarterly Business Check-Up. Content: src/content/partnership.json
+// The SCS Business Support Partnership and the Quarterly Business Check-Up. Content: src/content/partnership.json
 export function PartnershipBand() {
   return (
     <section className="dark-surface bg-secondary py-14">
       <div className={WRAP}>
-        <SectionHeading tone="dark" eyebrow={`${partnership.title} (formerly ${partnership.formerlyCalled})`} title={partnership.checkupName} intro={partnership.intro} />
+        <SectionHeading tone="dark" eyebrow={partnership.title} title={partnership.checkupName} intro={partnership.intro} />
         <div className="grid gap-5 md:grid-cols-2">
           <div className="rounded-md border-l-4 border-accent bg-white/5 p-5">
             <p className="text-white/90">{partnership.checkupDescription}</p>

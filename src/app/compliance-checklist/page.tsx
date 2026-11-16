@@ -6,7 +6,7 @@ import { checklist, regulators } from "@/content/loaders";
 
 export const metadata: Metadata = {
   title: "Compliance Starter Checklist",
-  description: "A free compliance starter checklist by business type and sector, listing the Nigerian agencies to review. Save it as a PDF.",
+  description: "A free compliance starter checklist by business type and sector, listing the kinds of authority to review. Save it as a PDF.",
 };
 
 export default function ChecklistPage() {

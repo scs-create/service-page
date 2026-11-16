@@ -8,7 +8,6 @@ import { services } from "../src/content/services/data";
 import { portfolio } from "../src/content/portfolio/data";
 import { SERVICE_LINE_TO_SLUG } from "../src/content/portfolio/serviceLines";
 import { assessment, checklist, calendar, faqs, finderQuiz, industries, ipAll, ipVisible, regulators, structureQuiz, SUPPORT_PACKAGES } from "../src/content/loaders";
-import { buildFormsHtml } from "../scripts/gen-forms";
 import { scoreAssessment } from "../src/lib/assessment";
 import { rankOutcomes } from "../src/lib/quiz";
 import { searchEntries } from "../src/lib/search";
@@ -66,15 +65,11 @@ test("IP showcase: nothing is public until permission is granted", () => {
   assert.equal(ipVisible.length, 0);
 });
 
-// ---------- Forms: skeleton is generated from the same registry the site posts with ----------
-test("public/__forms.html is up to date with src/lib/formFields.ts", () => {
-  assert.equal(fs.readFileSync("public/__forms.html", "utf-8"), buildFormsHtml());
-});
-test("exactly two forms: enquiry (all leads) and career-application (with uploads)", () => {
-  const html = buildFormsHtml();
-  assert.equal((html.match(/<form /g) ?? []).length, 2);
-  assert.match(html, /name="request_type"/);
-  assert.match(html, /enctype="multipart\/form-data"/);
+// ---------- Forms: v2 posts to the Worker (tests/forms.test.ts); the Netlify skeleton is gone ----------
+test("no Netlify form skeleton or Netlify form posting remains", () => {
+  assert.equal(fs.existsSync("public/__forms.html"), false);
+  assert.equal(fs.existsSync("scripts/gen-forms.ts"), false);
+  for (const f of ["src/components/sections/SiteForm.tsx", "src/lib/formFields.ts"]) assert.doesNotMatch(fs.readFileSync(f, "utf-8"), /__forms|data-netlify|netlify-honeypot/);
 });
 
 // ---------- Tools ----------
@@ -101,7 +96,7 @@ test("site search ranks title matches first and requires every word", () => {
   const idx = buildSearchIndex();
   assert.ok(idx.length > 60);
   assert.equal(searchEntries(idx, "tax")[0].kind !== undefined, true);
-  assert.ok(searchEntries(idx, "premier pharmaceuticals").some((e) => e.kind === "Case study"));
+  assert.ok(searchEntries(idx, "premier pharmaceuticals").some((e) => e.kind === "Portfolio"));
   assert.equal(searchEntries(idx, "zzzzqqq").length, 0);
 });
 
@@ -151,12 +146,12 @@ test("booking calls to action never fall back to an empty URL", () => {
 });
 test("the website sections describe the tools this site actually uses", () => {
   const privacy = JSON.stringify(legal("privacy")), cookies = JSON.stringify(legal("cookies"));
-  for (const t of ["Netlify", "PostHog", "Cal.com", "GitHub", "12 months", "never** sent to PostHog"]) assert.ok(privacy.includes(t), t);
+  for (const t of ["Cloudflare", "Resend", "six (6) months", "PostHog", "Cal.com", "GitHub", "12 months", "never** sent to PostHog"]) assert.ok(privacy.includes(t), t);
   for (const t of ["scs_cookie_consent", "ph_<project key>_posthog", "365 days", "Global Privacy Control"]) assert.match(cookies, new RegExp(t));
 });
 test("analytics: the previous tool is gone everywhere; one PostHog config; only allowlisted event properties", () => {
   const walk = (d: string): string[] => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]));
-  const files = [...walk("src"), "next.config.ts", "netlify.toml", ".env.example", "README.md", ...walk("docs")];
+  const files = [...walk("src"), "next.config.ts", "wrangler.jsonc", ".env.example", "README.md", ...walk("docs").filter((f) => !f.startsWith("docs/v2/"))]; // docs/v2 is the owner-approved pack, kept verbatim
   const oldTool = new RegExp(["plaus", "ible"].join(""), "i"); // built from parts so this file passes its own check
   assert.deepEqual(files.filter((f) => oldTool.test(fs.readFileSync(f, "utf-8"))), []);
   assert.deepEqual(files.filter((f) => f.startsWith("src") && fs.readFileSync(f, "utf-8").includes("phc_")), ["src/lib/analytics.ts"]);

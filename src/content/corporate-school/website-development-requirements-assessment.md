@@ -5,7 +5,7 @@ excerpt: "One of the most expensive mistakes a business can make is commissionin
 category: "Corporate Learning"
 takeaways:
   - "Define the business outcome the website must deliver before choosing a developer or a theme."
-  - "Plan pages, user journeys and content around the questions your audience actually asks."
+  - "Plan pages, user flows and content around the questions your audience actually asks."
   - "Specify lead capture, functions, mobile usability, accessibility and search requirements in writing."
   - "Use the requirements document to compare proposals and to measure results after launch."
 services:
@@ -38,7 +38,7 @@ Without a clear assessment, website projects can suffer from:
 
 - Unnecessary features that increase development costs.
 - Missing pages or information customers need.
-- Poor navigation and confusing user journeys.
+- Poor navigation and confusing user flows.
 - Delays caused by incomplete content and unclear responsibilities.
 - Expensive changes after development has started.
 - Weak integration with existing business systems.
@@ -178,7 +178,7 @@ Depending on the organisation, a website may require:
 | Frequently Asked Questions | Answer common customer questions. |
 | Contact Us | Provide reliable contact and enquiry channels. |
 | Careers | Publish vacancies and recruitment information. |
-| Privacy Notice | Explain relevant personal data processing practices. |
+| Privacy Policy | Explain relevant personal data processing practices. |
 | Terms and Conditions | Set out applicable terms for using the website or its services. |
 
 Not every business needs every page. A small consultancy may require only a focused set of pages, while an online retailer may need product categories, individual product pages, a cart, checkout, and customer account functions.
@@ -187,7 +187,7 @@ Identify each proposed page, its purpose, its intended audience, and its require
 
 **Deliverable:** A page inventory showing which pages are essential, desirable, or unnecessary for the initial launch.
 
-## Step 6: Create a Sitemap and User Journey
+## Step 6: Create a Sitemap and User Flows
 
 A sitemap shows the planned structure of the website and how its pages relate to one another.
 
@@ -208,7 +208,7 @@ For example:
 
 The sitemap helps prevent disorganised navigation and makes the intended structure easier for management and developers to review.
 
-However, page structure alone is not enough. Consider the journey visitors should follow.
+However, page structure alone is not enough. Consider the path visitors should follow.
 
 For example:
 
@@ -216,9 +216,9 @@ For example:
 
 A prospective customer should be able to move from discovering a service to understanding it and taking the appropriate next step without unnecessary confusion.
 
-For more complex websites, map separate journeys for different user groups. An existing customer accessing a portal, for example, will have different needs from a prospective customer requesting a quotation.
+For more complex websites, map separate flows for different user groups. An existing customer accessing a portal, for example, will have different needs from a prospective customer requesting a quotation.
 
-**Deliverable:** An approved sitemap and, where necessary, user journey diagrams for important tasks.
+**Deliverable:** An approved sitemap and, where necessary, user flow diagrams for important tasks.
 
 ## Step 7: Define Content Requirements and Responsibilities
 
@@ -409,7 +409,7 @@ Identify external providers that may receive or process information through anal
 
 For businesses operating in Nigeria, requirements should be assessed against the applicable provisions of the Nigeria Data Protection Act 2023 and relevant regulatory guidance. The [Nigeria Data Protection Commission's official resources](https://ndpc.gov.ng/resources/) provide a starting point for reviewing the applicable framework.
 
-The specific requirements will depend on the website's purpose, the information involved, and the organisation's circumstances. A privacy notice alone does not establish compliance.
+The specific requirements will depend on the website's purpose, the information involved, and the organisation's circumstances. A privacy policy alone does not establish compliance.
 
 **Deliverable:** A documented list of applicable security, privacy, access-control, backup, and data-handling requirements.
 
@@ -619,7 +619,7 @@ A requirements assessment reveals that the business actually needs to:
 - Transfer enquiries into its CRM.
 - Track website activity and lead conversion.
 
-The assessment also identifies the need for a privacy notice, mobile usability, a manageable content system, and an ongoing maintenance arrangement.
+The assessment also identifies the need for a privacy policy, mobile usability, a manageable content system, and an ongoing maintenance arrangement.
 
 The project is then divided into two stages.
 
@@ -683,7 +683,7 @@ Before approving a website development project, confirm that the following items
 
 - Primary business objective and supporting goals.
 - Target audiences and their information needs.
-- Customer questions and priority user journeys.
+- Customer questions and priority user flows.
 - Competitor website review.
 - Required pages and approved sitemap.
 - Content inventory and assigned responsibilities.

@@ -47,7 +47,7 @@ export const testimonialSchema = z.object({
 });
 export const programmeSchema = z.object({ order: z.number().int().positive(), title: text, problem: text, solution: text, services: z.array(slug).default([]) });
 export const partnershipSchema = z.object({
-  title: text, formerlyCalled: text, intro: text, checkupName: text, checkupDescription: text, reportName: text, visitorAssessmentNote: text, terms: text,
+  title: text, intro: text, checkupName: text, checkupDescription: text, reportName: text, visitorAssessmentNote: text, terms: text,
 });
 
 const option = z.object({ label: text, weights: z.record(z.string(), z.number()) });
